@@ -1,0 +1,89 @@
+{
+  "title": "The 1,800-Year-Old Dam Still In Use (Kallanai)",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "crop_watermark": true,
+  "style_prefix": "Clean stylized 3D CGI historical engineering animation render, smooth clay-stone and water diorama textures, dramatic cinematic lighting, vertical 9:16 composition, no text or labels, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "Modern concrete dams rarely last a century—yet this stone wall in India has survived raging floods for over 1,800 years.",
+      "image": "assets/beat_01.png",
+      "image_prompt": "Dramatic 3D aerial cutaway diorama of an ancient curved stone barrage dam spanning a wide surging turquoise-brown river in lush green Tamil Nadu, golden sunlight catching rushing white foam over weathered granite blocks",
+      "video_prompt": "Stylized 3D CGI aerial drone flyover swooping low over an ancient curved stone dam holding back a rushing river in India, white water foaming over weathered granite blocks, golden rim lighting, smooth camera motion, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "zoom_in",
+      "callout": "1,800+ YEARS OLD",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Around 150 CE, King Karikala Chola faced an impossible problem on Tamil Nadu's Kaveri River.",
+      "image": "assets/beat_02.png",
+      "image_prompt": "Stylized 3D CGI historical scene showing an ancient South Indian Chola king in royal gold-trimmed robes standing beside a roaring flooded river bend, surveying engineers pointing at swirling brown floodwaters",
+      "video_prompt": "Stylized 3D CGI historical animation of an ancient South Indian king and engineers standing on a riverbank inspecting a roaring wide river during monsoon, dramatic clouds, smooth cinematic camera push-in, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "pan_right",
+      "callout": "150 CE • KAVERI RIVER",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "The riverbed was unstable shifting sand, so any normal wall would wash away in the first monsoon.",
+      "image": "assets/beat_03.png",
+      "image_prompt": "3D cross-section cutaway diagram of a stone wall resting on top of loose beige shifting river sand as fast glowing blue-white water currents undercut and topple the stones",
+      "video_prompt": "3D CGI engineering cross-section animation showing a stone wall sitting on loose shifting sand underwater while fast river currents wash the sand out underneath and topple the blocks, smooth camera angle, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "shake",
+      "callout": "SHIFTING SAND TRAP",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_04",
+      "narration": "With zero cement or steel, his engineers tried something genius: they rolled massive granite boulders straight into the rushing current.",
+      "image": "assets/beat_04.png",
+      "image_prompt": "Stylized 3D CGI diorama of ancient workers using wooden levers and ropes to roll giant rough-cut grey granite boulders off a bank into splashing blue-brown river rapids",
+      "video_prompt": "Stylized 3D CGI animation of ancient engineers rolling huge rough granite boulders into a splashing rushing river using wooden levers, dramatic water splashes, smooth 3D camera pan, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "zoom_in",
+      "callout": "ZERO CEMENT",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_05",
+      "narration": "As water scoured away the sand underneath, the giant stones sank deep until they locked solid into the bed.",
+      "image": "assets/beat_05.png",
+      "image_prompt": "Underwater 3D cross-section cutaway showing massive heavy granite boulders sinking straight down through swirling golden-tan riverbed sand until they wedge tightly into deep firm strata",
+      "video_prompt": "Underwater 3D CGI cross-section animation showing massive granite boulders sinking down through swirling riverbed sand as water currents flow around them until the boulders lock firmly deep in the bed, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "zoom_in",
+      "callout": "SINKING BOULDERS",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_06",
+      "narration": "Workers then packed smaller rocks between them, building a curved 329-meter dam held purely by weight and friction.",
+      "image": "assets/beat_06.png",
+      "image_prompt": "Macro 3D cutaway of interlocking unhewn grey granite blocks tightly wedged together with smaller stones in dry-masonry layers, glowing subtle blue pressure arrows showing weight and friction locking them against the river",
+      "video_prompt": "3D CGI close-up animation of smaller granite stones locking tightly into gaps between giant sunken boulders to form a massive curved 329-meter dry-stone dam wall against rushing water, smooth orbital camera, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "pan_left",
+      "callout": "329 METERS • DRY STONE",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_07",
+      "narration": "Rather than fighting the river, its curve gently nudged fertile water into farms while spilling deadly floods toward the sea.",
+      "image": "assets/beat_07.png",
+      "image_prompt": "High-angle 3D hydraulic map diorama of the curved Kallanai dam splitting a wide river: calm emerald irrigation streams flowing into terraced green rice fields on one side while roaring white floodwater spills safely into the wide Kollidam channel",
+      "video_prompt": "High-angle 3D CGI hydraulic simulation showing a curved stone dam smoothly splitting a river, calm clean water flowing into green farm canals on one side while heavy flood surges divert safely down a wide spillway channel, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "zoom_out",
+      "callout": "FLOOD & SILT CONTROL",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_08",
+      "narration": "Nearly two millennia later, the Kallanai Dam still feeds Tamil Nadu today—long after modern concrete dams would have cracked.",
+      "image": "assets/beat_08.png",
+      "image_prompt": "Warm sunrise 3D cinematic wide shot of the ancient Kallanai stone dam thriving today, crystal water cascading cleanly over ancient granite stones surrounded by vibrant green palm trees and lush delta farmlands",
+      "video_prompt": "Warm golden sunrise 3D CGI cinematic shot pulling back from the ancient Kallanai stone dam in active use today, sparkling water flowing calmly into lush green Tamil Nadu farmlands, smooth camera pull-out, no subtitles, no on-screen text, silent 3D animation",
+      "motion": "zoom_out",
+      "callout": "STILL ACTIVE TODAY",
+      "sfx": "ding"
+    }
+  ]
+}

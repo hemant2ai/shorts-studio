@@ -1,0 +1,52 @@
+{
+  "title": "Brain Freeze (Omni Hybrid Test)",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "crop_watermark": true,
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "That sharp pain in your head isn't actually your brain freezing.",
+      "clip": "clips/omni_source.mp4",
+      "clip_start": 0.0,
+      "clip_end": 2.4,
+      "callout": "NOT YOUR BRAIN",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Ice hits the warm roof of your mouth and chills your palate in seconds.",
+      "clip": "clips/omni_source.mp4",
+      "clip_start": 2.4,
+      "clip_end": 5.3,
+      "callout": "PALATE SHOCK",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "Tiny blood vessels slam shut, then violently snap wide open.",
+      "clip": "clips/omni_source.mp4",
+      "clip_start": 5.3,
+      "clip_end": 7.9,
+      "callout": "REBOUND SURGE",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_04",
+      "narration": "That pressure yanks on your trigeminal nerve, tricking your brain.",
+      "clip": "clips/omni_source.mp4",
+      "clip_start": 7.9,
+      "clip_end": 10.1,
+      "callout": "REFERRED PAIN",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_05",
+      "narration": "Press your tongue flat against the roof of your mouth to warm it fast.",
+      "image": "../sample-brain-freeze/assets/beat_09.png",
+      "motion": "zoom_out",
+      "callout": "INSTANT FIX",
+      "sfx": "ding"
+    }
+  ]
+}

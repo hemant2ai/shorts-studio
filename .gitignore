@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Generated build intermediates and final video exports
+projects/*/build/
+projects/*/*.mp4
+projects/*/clips/*.mp4
+projects/*/assets/*.png
+
+# Large downloaded 3D model binaries (fetch via models/fetch_models.py)
+models/**/*.glb
+models/**/*.gltf
+!models/catalog.json
+
+# Keep vendor JS lightweight or ignored if fetched
+vendor/*.js

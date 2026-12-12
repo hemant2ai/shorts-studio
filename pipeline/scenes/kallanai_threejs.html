@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0b1424; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script src="../../vendor/three.min.js"></script>
+  <script>
+    const W = 540, H = 960;
+    const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1628);
+    scene.fog = new THREE.Fog(0x0b1628, 9, 24);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+    const camTarget = new THREE.Vector3(0, 0, 0);
+
+    // Studio & warm sunset lighting
+    scene.add(new THREE.HemisphereLight(0x88ccff, 0x1b2430, 0.9));
+    const sun = new THREE.DirectionalLight(0xffe1a8, 1.8);
+    sun.position.set(-5, 8, -4);
+    scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 0.9);
+    rim.position.set(6, 4, 5);
+    scene.add(rim);
+
+    // Geological cutaway base (Three.js Y is up, Z toward camera)
+    function addBox(w, h, d, color, x, y, z, ry = 0, opacity = 1.0) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mat = new THREE.MeshStandardMaterial({
+        color, roughness: 0.65, metalness: 0.05,
+        transparent: opacity < 1.0, opacity
+      });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.rotation.y = ry;
+      scene.add(m);
+      return m;
+    }
+
+    // Bedrock & Shifting Sand cross-section (front cutaway at z = +1.45)
+    addBox(14, 0.7, 5.8, 0x242830, 0, -1.25, -1.45);
+    addBox(14, 0.72, 5.8, 0xd4a96a, 0, -0.54, -1.45);
+    // Far green riverbank & delta farms
+    addBox(11, 0.65, 2.8, 0x2f7d41, -1.5, 0.14, -3.0);
+    addBox(4.6, 0.55, 1.2, 0x2f7d41, 3.8, 0.08, 0.1);
+    addBox(4.5, 0.68, 2.8, 0x3da34d, 4.5, 0.18, -3.0);
+    addBox(3.6, 0.50, 2.0, 0x4cc45a, 4.6, 0.30, -3.0);
+
+    // Translucent river + farm canal + flood spillway
+    addBox(12.4, 0.24, 3.1, 0x147ea8, -0.8, 0.0, -0.1, 0, 0.62);
+    addBox(5.2, 0.22, 1.4, 0x159c7a, 3.6, -0.02, -1.35, -0.26, 0.65);
+    addBox(5.2, 0.22, 1.3, 0x126691, 3.6, -0.04, 0.95, 0.24, 0.65);
+
+    // Failing straight wall on shifting sand (Beat 3)
+    const testWall = new THREE.Group();
+    for (let i = 0; i < 4; i++) {
+      const b = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.72, 0.46),
+        new THREE.MeshStandardMaterial({ color: 0xc2987c, roughness: 0.55 })
+      );
+      b.position.set(0, 0.36, -0.75 + i * 0.5);
+      testWall.add(b);
+    }
+    testWall.position.set(-1.1, -0.20, 0.1);
+    scene.add(testWall);
+
+    // Curved Kallanai foundation boulders + interlocking wedge stones
+    function makeRock(r, color, seed) {
+      const geo = new THREE.IcosahedronGeometry(r, 1);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const s = 0.84 + 0.30 * Math.abs(Math.sin(i * 12.9898 + seed));
+        pos.setXYZ(i, pos.getX(i) * s, pos.getY(i) * s * 0.78, pos.getZ(i) * s);
+      }
+      geo.computeVertexNormals();
+      return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.72, flatShading: true }));
+    }
+
+    const boulders = [];
+    for (let i = 0; i < 11; i++) {
+      const frac = i / 10;
+      const zPos = 1.38 - frac * 3.15;
+      const xCurve = 0.25 + 0.60 * Math.sin(frac * Math.PI);
+      const rock = makeRock(0.35, 0x7d7b77, i + 1);
+      scene.add(rock);
+      boulders.push({ mesh: rock, xCurve, zPos, i });
+    }
+
+    const wedges = [];
+    for (let layer = 0; layer < 3; layer++) {
+      for (let i = 0; i < 14; i++) {
+        const frac = i / 13;
+        const zPos = 1.38 - frac * 3.18;
+        const xCurve = 0.25 + 0.60 * Math.sin(frac * Math.PI) + (layer === 0 ? 0.14 : -0.04 * layer);
+        const yFinal = -0.14 + layer * 0.24;
+        const color = (i + layer) % 2 === 0 ? 0x5c5b59 : 0x7a7875;
+        const st = makeRock(0.25, color, 100 + layer * 20 + i);
+        scene.add(st);
+        wedges.push({ mesh: st, xCurve, zPos, yFinal, layer, i });
+      }
+    }
+
+    // 48 animated water & nutrient-silt flow droplets
+    const drops = [];
+    for (let i = 0; i < 48; i++) {
+      const isCanal = i % 2 === 0;
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.065, 8, 6),
+        new THREE.MeshStandardMaterial({
+          color: isCanal ? 0x34d399 : 0xbae6fd,
+          emissive: isCanal ? 0x10b981 : 0x38bdf8,
+          emissiveIntensity: 0.85,
+        })
+      );
+      m.scale.set(1.9, 0.55, 0.85);
+      scene.add(m);
+      drops.push({ mesh: m, lane: (i % 7) - 3, phase: (i / 48), isCanal });
+    }
+
+    let beatMap = {};
+    window.initScene = (tl) => {
+      beatMap = {};
+      for (const b of tl.beats) beatMap[b.id] = b;
+    };
+
+    const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    const camKeyframes = [
+      ["beat_01", [-3.8, 2.2, 4.6], [-2.2, 1.5, 3.8], [0.4, 0.1, 0.0]],
+      ["beat_02", [-4.2, 1.7, 2.8], [-3.2, 1.4, 2.0], [-1.8, 0.4, -1.2]],
+      ["beat_03", [-1.5, 0.65, 3.6], [-0.7, 0.45, 3.1], [-0.9, -0.1, 0.0]],
+      ["beat_04", [-1.6, 1.9, 4.3], [-0.4, 1.35, 4.0], [0.3, 0.25, -0.3]],
+      ["beat_05", [-0.2, -0.32, 4.1], [0.6, -0.45, 3.8], [0.25, -0.45, 1.1]],
+      ["beat_06", [1.6, 1.35, 3.8], [2.4, 1.75, 3.3], [0.5, 0.05, 0.0]],
+      ["beat_07", [0.8, 5.2, 5.8], [1.8, 5.6, 5.0], [2.2, 0.0, 0.0]],
+      ["beat_08", [-2.6, 2.8, 5.4], [-4.2, 3.4, 5.8], [1.0, 0.15, 0.0]],
+    ];
+
+    window.renderFrame = (t) => {
+      const b1 = beatMap["beat_01"] || { start: 0, end: 6 };
+      const b2 = beatMap["beat_02"] || { start: 6, end: 11 };
+      const b3 = beatMap["beat_03"] || { start: 11, end: 17 };
+      const b4 = beatMap["beat_04"] || { start: 17, end: 23 };
+      const b5 = beatMap["beat_05"] || { start: 23, end: 29 };
+      const b6 = beatMap["beat_06"] || { start: 29, end: 35 };
+
+      // Animate Test Wall (Beat 3 collapse)
+      if (t >= b3.start && t <= b3.end + 0.3) {
+        testWall.visible = true;
+        const p = smooth((t - b3.start - 0.8) / Math.max(0.5, b3.end - b3.start - 1.0));
+        testWall.position.set(lerp(-1.1, -0.45, p), lerp(-0.20, -0.52, p), 0.1);
+        testWall.rotation.z = lerp(0, -1.15, p);
+      } else {
+        testWall.visible = false;
+      }
+
+      // Animate Boulders (Hero in Beat 1, hidden 2-3, rolling in 4, sinking in 5, locked 6+)
+      for (const b of boulders) {
+        if (t < b2.start) {
+          b.mesh.visible = true;
+          b.mesh.position.set(b.xCurve, -0.58, b.zPos);
+        } else if (t < b4.start) {
+          b.mesh.visible = false;
+        } else if (t < b5.start) {
+          b.mesh.visible = true;
+          const p = smooth((t - b4.start - b.i * 0.12) / 1.1);
+          b.mesh.position.set(lerp(b.xCurve - 0.4, b.xCurve, p), lerp(0.95, -0.05, p), lerp(-2.3, b.zPos, p));
+          b.mesh.rotation.x = p * 3.0;
+        } else if (t < b6.start) {
+          b.mesh.visible = true;
+          const p = smooth((t - b5.start - (b.i % 4) * 0.15) / 1.6);
+          b.mesh.position.set(b.xCurve, lerp(-0.05, -0.58, p), b.zPos);
+        } else {
+          b.mesh.visible = true;
+          b.mesh.position.set(b.xCurve, -0.58, b.zPos);
+        }
+      }
+
+      // Animate Interlocking Wedge Stones (Hero in 1, hidden 2-5, dropping in 6, solid 7-8)
+      for (const w of wedges) {
+        if (t < b2.start || t >= b6.end) {
+          w.mesh.visible = true;
+          w.mesh.position.set(w.xCurve, w.yFinal, w.zPos);
+        } else if (t < b6.start) {
+          w.mesh.visible = false;
+        } else {
+          const delay = w.layer * 0.45 + w.i * 0.08;
+          if (t >= b6.start + delay) {
+            w.mesh.visible = true;
+            const p = smooth((t - b6.start - delay) / 0.55);
+            w.mesh.position.set(w.xCurve, lerp(w.yFinal + 1.4, w.yFinal, p), w.zPos);
+          } else {
+            w.mesh.visible = false;
+          }
+        }
+      }
+
+      // Animate flowing water & split-canal droplets
+      for (const d of drops) {
+        const cyc = (t * 0.42 + d.phase) % 1.0;
+        const x = -5.2 + cyc * 10.6;
+        const z0 = -d.lane * 0.44;
+        let z = z0 + 0.1 * Math.sin(cyc * 6.28 + d.lane);
+        let y = 0.16;
+        if (x >= 0.8) {
+          const pr = (x - 0.8) / 4.6;
+          z = d.isCanal
+            ? z0 * (1 - 0.5 * pr) - pr * 1.45
+            : z0 * (1 - 0.5 * pr) + pr * 1.25;
+          y = 0.13;
+        }
+        d.mesh.position.set(x, y, z);
+      }
+
+      // Smooth beat camera interpolation
+      let active = camKeyframes[camKeyframes.length - 1];
+      let curBeat = beatMap[active[0]] || { start: 0, end: 1 };
+      for (const kf of camKeyframes) {
+        const b = beatMap[kf[0]];
+        if (b && t >= b.start && t <= b.end) {
+          active = kf;
+          curBeat = b;
+          break;
+        }
+      }
+      const prog = smooth((t - curBeat.start) / Math.max(0.1, curBeat.end - curBeat.start));
+      camera.position.set(
+        lerp(active[1][0], active[2][0], prog),
+        lerp(active[1][1], active[2][1], prog),
+        lerp(active[1][2], active[2][2], prog)
+      );
+      camTarget.set(active[3][0], active[3][1], active[3][2]);
+      camera.lookAt(camTarget);
+
+      renderer.render(scene, camera);
+      return renderer.domElement;
+    };
+
+    window.streamAllFrames = async (tl, totalFrames, fps, uploadUrl, doneUrl) => {
+      window.initScene(tl);
+      const canvas = renderer.domElement;
+      for (let i = 0; i < totalFrames; i++) {
+        window.renderFrame(i / fps);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.90));
+        await fetch(uploadUrl, { method: "POST", body: blob });
+      }
+      await fetch(doneUrl, { method: "POST", body: "ok" });
+    };
+  </script>
+</body>
+</html>

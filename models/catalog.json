@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "id": "brain",
+      "path": "models/anatomy/brain.glb",
+      "license": "CC0",
+      "source": "Innerscene 3D Parts Library (adapted from MakeHuman/MPFB CC0)",
+      "description": "Real-world scale sculpted human brain: left/right cerebral hemispheres with gyri, cerebellum with folia, pons and medulla brainstem.",
+      "dimensions_m": [0.137, 0.163, 0.128]
+    },
+    {
+      "id": "skull_and_teeth",
+      "path": "models/anatomy/skull_and_teeth.glb",
+      "license": "From hpfrei/body-anatomy-3d-viewer",
+      "description": "Extracted 61 skull, jaw, palate, and upper/lower teeth meshes aligned in real-world meters.",
+      "dimensions_m": [0.161, 0.220, 0.209]
+    },
+    {
+      "id": "body_anatomy",
+      "path": "models/anatomy/body_anatomy.glb",
+      "license": "From hpfrei/body-anatomy-3d-viewer",
+      "description": "Full human skeleton and muscle anatomy atlas (bones, teeth, muscles) in real-world meters."
+    },
+    {
+      "id": "head_bust",
+      "path": "models/anatomy/LeePerrySmith_head.glb",
+      "license": "Three.js examples (MIT/Open)",
+      "description": "Sculpted human head bust mesh (9,279 vertices)."
+    },
+    {
+      "id": "mannequin",
+      "path": "models/characters/Xbot_mannequin.glb",
+      "license": "Three.js examples / Mixamo bot",
+      "description": "Rigged humanoid dummy mannequin with 7 built-in animations: agree, headShake, idle, run, sad_pose, sneak_pose, walk."
+    }
+  ]
+}

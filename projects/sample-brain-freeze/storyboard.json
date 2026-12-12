@@ -1,0 +1,89 @@
+{
+  "title": "Why Brain Freeze Actually Happens",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+12%",
+  "style_prefix": "Clean stylized 3D CGI medical animation studio render, smooth matte clay-plastic textures, dramatic rim lighting, dark slate-blue studio background, vertical 9:16 composition, no text or labels, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "That sharp pain in your head isn't actually your brain freezing.",
+      "image": "assets/beat_01.png",
+      "image_prompt": "Close-up 3D cutaway of a stylized translucent human head with glowing icy blue chill spreading across the roof of the mouth while the brain above stays warm pink",
+      "motion": "zoom_in",
+      "callout": "NOT YOUR BRAIN",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Your brain has zero pain receptors, so it can't feel cold at all.",
+      "image": "assets/beat_02.png",
+      "image_prompt": "Clean 3D anatomical close-up of a smooth stylized pink human brain surrounded by floating frosty ice crystals that bounce harmlessly off its surface",
+      "motion": "pan_right",
+      "callout": "0 PAIN RECEPTORS",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "Instead, ice hits the warm roof of your mouth and drops its temperature in seconds.",
+      "image": "assets/beat_03.png",
+      "image_prompt": "3D cross-section of an open mouth with a glowing cyan cold wave rushing from an ice-cold drink onto the warm coral-pink palate",
+      "motion": "zoom_in",
+      "callout": "PALATE SHOCK",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_04",
+      "narration": "Tiny blood vessels right behind your palate instantly slam shut to save heat.",
+      "image": "assets/beat_04.png",
+      "image_prompt": "Macro 3D render of two red arterial blood vessels behind the palate pinching tightly narrow as frost forms around them",
+      "motion": "pulse",
+      "callout": "VESSELS CONSTRICT",
+      "sfx": "tick"
+    },
+    {
+      "id": "beat_05",
+      "narration": "Then, the moment they warm back up, they violently snap wide open.",
+      "image": "assets/beat_05.png",
+      "image_prompt": "Macro 3D render of the blood vessels expanding wide open with a bright glowing red surge of warm blood rushing upward",
+      "motion": "zoom_in",
+      "callout": "REBOUND SURGE",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_06",
+      "narration": "That sudden rush of blood spikes pressure inside your skull,",
+      "image": "assets/beat_06.png",
+      "image_prompt": "Dramatic 3D cutaway inside the skull showing pulsing red arteries swelling with glowing red pressure waves radiating outward",
+      "motion": "shake",
+      "callout": "PRESSURE SPIKE",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_07",
+      "narration": "yanking on the trigeminal nerve—the main pain wire for your whole face.",
+      "image": "assets/beat_07.png",
+      "image_prompt": "Stylized 3D anatomical head render highlighting a branching bright electric-yellow trigeminal nerve lighting up from the jaw to the forehead",
+      "motion": "zoom_out",
+      "callout": "TRIGEMINAL NERVE",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_08",
+      "narration": "Because those wires share one path, your brain gets tricked into feeling the pain in your forehead.",
+      "image": "assets/beat_08.png",
+      "image_prompt": "3D cutaway of a stylized human head showing glowing orange-red pain signals traveling along a single nerve path and lighting up the forehead",
+      "motion": "pan_left",
+      "callout": "REFERRED PAIN",
+      "sfx": "ding"
+    },
+    {
+      "id": "beat_09",
+      "narration": "Press your tongue flat against the roof of your mouth to warm it fast—and stop the spike before it peaks.",
+      "image": "assets/beat_09.png",
+      "image_prompt": "Clean 3D cutaway of a stylized mouth showing a warm glowing amber tongue pressed flat up against the roof of the mouth melting away the blue frost",
+      "motion": "zoom_out",
+      "callout": "INSTANT FIX",
+      "sfx": "whoosh"
+    }
+  ]
+}
