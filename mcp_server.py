@@ -19,12 +19,16 @@ from render_short import render_short
 from render_threejs import render_threejs_short
 from storyboard_tools import (
     PROJECTS_DIR,
+    clean_flow_master,
     create_project,
+    create_zack_extend_plan,
     export_flow_prompts,
     import_clips_from_dir,
     validate_storyboard,
 )
 from tts_sync import build_voiceover
+from video_qa import analyze_video_qa
+from zack_critic import compare_with_zackdfilms
 
 mcp = MCPServer("shorts-studio")
 
@@ -94,6 +98,60 @@ def render_short_video(
             raise ValueError("scene_file is required for threejs backend.")
         return str(render_threejs_short(sb, Path(scene_file).resolve()))
     return str(render_clips_short(sb, out_name="output_clips.mp4"))
+
+
+@mcp.tool()
+def create_zack_extend_plan_tool(
+    slug: str,
+    title: str,
+    topic_line: str,
+    extend_prompts: list[str] | None = None,
+    base_seconds: int = 7,
+    extend_seconds: int = 8,
+    resolution: str = "360p",
+    model: str = "Omni 1.2 Flash",
+) -> str:
+    """Create a concise 7s+8s Zackdfilms Flow generate + raw flow_extend automation plan."""
+    return str(
+        create_zack_extend_plan(
+            slug,
+            title,
+            topic_line,
+            extend_prompts=extend_prompts,
+            base_seconds=base_seconds,
+            extend_seconds=extend_seconds,
+            resolution=resolution,
+            model=model,
+        )
+    )
+
+
+@mcp.tool()
+def clean_flow_video(video_path: str, out_path: str = "") -> str:
+    """Paint out Flow's bottom-right sparkle mark and upscale to 1080x1920 keeping native audio."""
+    return str(
+        clean_flow_master(
+            Path(video_path),
+            Path(out_path) if out_path else None,
+        )
+    )
+
+
+@mcp.tool()
+def analyze_video_qa_tool(video_path: str) -> dict[str, Any]:
+    """Run automated ffprobe + LUFS + silence + 5-frame QA on any rendered video."""
+    return analyze_video_qa(Path(video_path))
+
+
+@mcp.tool()
+def compare_with_zackdfilms_tool(
+    project_slug: str,
+    credits_spent: int | None = None,
+) -> dict[str, Any]:
+    """Benchmark a project's latest rendered Short against the Zack D. Films 100-point rubric."""
+    return compare_with_zackdfilms(
+        PROJECTS_DIR / project_slug, credits_spent=credits_spent
+    )
 
 
 if __name__ == "__main__":

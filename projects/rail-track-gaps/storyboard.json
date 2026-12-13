@@ -1,0 +1,59 @@
+{
+  "title": "Why Indian Train Tracks Would Twist Like Pretzels Without Tiny Gaps",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+18%",
+  "crop_watermark": "corner",
+  "clip_audio_gain": 0.24,
+  "progress_bar": false,
+  "style_prefix": "Stylized 3D Pixar-inspired CGI animation like Zack D Films, rich realistic textures, dramatic cinematic lighting, vertical 9:16 composition, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "Every Indian train rides over tiny gaps in the rails\u2014because without them, summer heat turns solid steel into a twisted trap.",
+      "video_prompt": "Low-angle dramatic push-in shot of a blue-and-yellow Indian express locomotive speeding forward along steel tracks under blazing summer sun while the rails directly ahead buckle and bend sideways into a sharp S-curve, dust rising around concrete sleepers",
+      "callout": "",
+      "sfx": "thud",
+      "clip": "clips/beat_01.mp4"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Under blazing 48-degree Indian sun, iron molecules vibrate faster and push outward\u2014forcing each heavy rail to physically grow longer.",
+      "video_prompt": "Macro 3D X-ray cutaway plunging onto a sun-baked steel rail glowing warm orange, revealing bright amber vibrating atomic spheres inside pushing outward along the length of the steel beam",
+      "callout": "48\u00b0C HEAT EXPANSION",
+      "sfx": "whoosh",
+      "clip": "clips/beat_02.mp4"
+    },
+    {
+      "id": "beat_03",
+      "narration": "If two rails were welded tight with zero room to grow, tons of compression force build up until the track snaps sideways violently.",
+      "video_prompt": "Macro close-up locked-off shot of two thick glowing red-orange steel rails pushing head-on with immense compression until the joint snaps and bows violently sideways off the concrete sleepers",
+      "callout": "",
+      "sfx": "riser",
+      "clip": "clips/beat_03.mp4"
+    },
+    {
+      "id": "beat_04",
+      "narration": "So railway engineers deliberately leave a small finger-sized gap between steel sections\u2014causing that rhythmic clack-clack sound you hear.",
+      "video_prompt": "Medium close-up slow push-in on Arjun, a young South Asian railway engineer in a crisp navy shirt, bright orange safety vest, and yellow hard hat, kneeling beside straight steel tracks and pointing calmly at a neat one-centimeter gap between two bolted rail ends",
+      "callout": "",
+      "sfx": "pop",
+      "clip": "clips/beat_04.mp4"
+    },
+    {
+      "id": "beat_05",
+      "narration": "When afternoon heat swells the metal, both rail ends slide smoothly into that gap instead of tearing off the sleepers.",
+      "video_prompt": "Macro close-up slow push-in on a bolted steel fishplate rail joint glowing warm amber in afternoon sunlight as the two steel rail ends glide smoothly closer together inside the narrow expansion slot while remaining straight",
+      "callout": "",
+      "sfx": "tick",
+      "clip": "clips/beat_05.mp4"
+    },
+    {
+      "id": "beat_06",
+      "narration": "So next time you hear that rhythmic clack-clack, remember\u2014that tiny empty gap is literally keeping the rails from tearing apart.",
+      "video_prompt": "Wide cinematic crane-up shot in golden sunset light of Arjun in his navy shirt, bright orange safety vest, and yellow hard hat standing safely beside straight tracks as a sleek blue-and-yellow Indian express train glides swiftly past",
+      "callout": "",
+      "sfx": "ding",
+      "clip": "clips/beat_06.mp4"
+    }
+  ]
+}

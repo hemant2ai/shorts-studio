@@ -18,7 +18,9 @@ from render_short import render_short
 from render_threejs import render_threejs_short
 from storyboard_tools import (
     PROJECTS_DIR,
+    clean_flow_master,
     create_project,
+    create_zack_extend_plan,
     export_flow_prompts,
     import_clips_from_dir,
     validate_storyboard,
@@ -30,6 +32,8 @@ from topic_engine import (
     refresh_topics_with_ollama,
 )
 from tts_sync import build_voiceover
+from video_qa import analyze_video_qa
+from zack_critic import compare_with_zackdfilms
 
 
 def _resolve_sb(project: str) -> Path:
@@ -62,6 +66,25 @@ def main() -> None:
     p_imp.add_argument("source_dir")
     p_imp.add_argument("--no-crop", action="store_true")
     p_imp.add_argument("--render", action="store_true")
+
+    p_zack = sub.add_parser("zack-plan", help="Create concise 7s+8s Zackdfilms Flow generate + extend plan")
+    p_zack.add_argument("slug")
+    p_zack.add_argument("--title", required=True)
+    p_zack.add_argument("--topic", required=True)
+    p_zack.add_argument("--base-seconds", type=int, default=7)
+    p_zack.add_argument("--extend-seconds", type=int, default=8)
+    p_zack.add_argument("--resolution", choices=["360p", "720p"], default="360p")
+
+    p_clean = sub.add_parser("clean-flow", help="Remove Flow corner mark and upscale MP4 to 1080x1920 keeping audio")
+    p_clean.add_argument("video")
+    p_clean.add_argument("--out")
+
+    p_qa = sub.add_parser("qa", help="Run automated video QA (ffprobe, LUFS, silence, frames)")
+    p_qa.add_argument("video")
+
+    p_crit = sub.add_parser("critique", help="Compare project video against Zack D. Films rubric")
+    p_crit.add_argument("project")
+    p_crit.add_argument("--credits", type=int)
 
     p_bld = sub.add_parser("build", help="Render voiceover + video Short")
     p_bld.add_argument("project")
@@ -106,6 +129,31 @@ def main() -> None:
         if args.render:
             build_voiceover(sb)
             render_clips_short(sb, out_name="output_clips.mp4")
+    elif args.cmd == "zack-plan":
+        plan = create_zack_extend_plan(
+            args.slug,
+            args.title,
+            args.topic,
+            base_seconds=args.base_seconds,
+            extend_seconds=args.extend_seconds,
+            resolution=args.resolution,
+        )
+        print(f"Created concise Zackdfilms Extend plan -> {plan}")
+    elif args.cmd == "clean-flow":
+        out = clean_flow_master(
+            Path(args.video), Path(args.out) if args.out else None
+        )
+        print(f"Cleaned Flow master -> {out}")
+    elif args.cmd == "qa":
+        import json as _json
+
+        print(_json.dumps(analyze_video_qa(Path(args.video)), indent=2))
+    elif args.cmd == "critique":
+        import json as _json
+
+        p = Path(args.project)
+        proj = p.resolve() if p.is_dir() else PROJECTS_DIR / args.project
+        print(_json.dumps(compare_with_zackdfilms(proj, credits_spent=args.credits), indent=2))
     elif args.cmd == "build":
         sb = _resolve_sb(args.project)
         proj = sb.parent

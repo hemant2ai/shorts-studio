@@ -89,26 +89,28 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial Black,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,2,2,70,70,410,1
+Style: Default,Arial Black,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,430,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    all_words: list[dict[str, Any]] = []
-    for beat in timeline["beats"]:
-        all_words.extend(beat["words"])
-
-    # Group words into punchy 2-3 word chunks (respecting beat boundaries or max char count)
+    # Group words into punchy 2-3 word chunks strictly per beat so captions never bleed across scene cuts
     chunks: list[list[dict[str, Any]]] = []
-    current: list[dict[str, Any]] = []
-    for w in all_words:
-        current.append(w)
-        char_len = sum(len(x["word"]) for x in current)
-        if len(current) >= 3 or char_len >= 16 or w["word"].endswith((".", "!", "?", ",")):
+    for beat in timeline["beats"]:
+        current: list[dict[str, Any]] = []
+        for w in beat.get("words", []):
+            current.append(w)
+            char_len = sum(len(x["word"]) for x in current)
+            if (
+                len(current) >= 3
+                or (len(current) >= 2 and char_len >= 12)
+                or char_len >= 15
+                or w["word"].endswith((".", "!", "?", ","))
+            ):
+                chunks.append(current)
+                current = []
+        if current:
             chunks.append(current)
-            current = []
-    if current:
-        chunks.append(current)
 
     events: list[str] = []
     for chunk in chunks:
@@ -123,7 +125,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             for idx, item in enumerate(chunk):
                 clean = _escape_ass(item["word"].upper())
                 if idx == active_idx:
-                    parts.append(r"{\c&H001CE8FF&\fscx110\fscy110}" + clean + r"{\r}")
+                    parts.append(r"{\c&H001CE8FF&\fscx108\fscy108}" + clean + r"{\r}")
                 else:
                     parts.append(clean)
             line_text = " ".join(parts)

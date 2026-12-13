@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "niche": "Zack D. Films-style 3D explainers in India context",
   "topics": [
     {
@@ -98,7 +98,7 @@
       "category": "Thermal Physics",
       "hook": "That rhythmic clack-clack on an Indian train comes from tiny gaps\u2014and without them, summer heat would bend solid steel rails sideways.",
       "viral_score": 90,
-      "status": "queued",
+      "status": "produced",
       "backend": "threejs"
     },
     {

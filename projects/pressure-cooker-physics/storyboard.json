@@ -2,47 +2,48 @@
   "title": "What Happens If You Block a Pressure Cooker Whistle",
   "voice": "en-US-AndrewNeural",
   "rate": "+14%",
-  "style_prefix": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, ",
+  "crop_watermark": false,
+  "style_prefix": "Stylized 3D Pixar-inspired CGI animation like Zack D Films, realistic warm Indian tiled kitchen lighting, expressive 3D character acting, soft-body physics and dramatic camera motion, vertical 9:16 composition, no subtitles, no on-screen text, silent 3D animation, ",
   "beats": [
     {
       "id": "beat_01",
-      "narration": "Inside millions of Indian kitchens, a tiny steel weight is the only thing stopping your pressure cooker from turning into a steam bomb.",
-      "video_prompt": "3D cutaway of a stainless steel Indian pressure cooker over a blue stove flame with a bouncing metal whistle, no subtitles, silent",
+      "narration": "Inside millions of Indian kitchens, this tiny steel weight is the only thing stopping a cooker from turning into a bomb.",
+      "video_prompt": "Close-up of a stylized 3D Indian man in a warm tiled kitchen leaning in cautiously as a stainless steel pressure cooker rattles violently on a blue gas flame, steel whistle jumping",
       "callout": "HIGH PRESSURE TRAP",
       "sfx": "thud"
     },
     {
       "id": "beat_02",
-      "narration": "Because the lid seals shut, trapped steam spikes internal pressure—pushing water's boiling point from 100 degrees all the way to 120.",
-      "video_prompt": "3D cutaway inside the pot showing glowing orange steam spheres bouncing faster as temperature rises to 120C, no subtitles, silent",
+      "narration": "When the lid locks shut, trapped steam spikes pressure inside—pushing boiling water from 100 degrees all the way to 120.",
+      "video_prompt": "Smooth 3D X-ray cutaway plunging straight through the steel pot wall showing violently boiling water and glowing orange superheated steam swirling rapidly under the locked lid",
       "callout": "120°C SUPERHEAT",
       "sfx": "whoosh"
     },
     {
       "id": "beat_03",
-      "narration": "Once pressure lifts the metal whistle, excess steam blasts out safely in that familiar shrill hiss, dropping force back down.",
-      "video_prompt": "3D close-up of the steel whistle lifting upward as a bright jet of steam vents into the air, no subtitles, silent",
+      "narration": "Once force exceeds the weight, excess steam blasts the whistle upward in that familiar hiss, dropping pressure safely.",
+      "video_prompt": "Macro 3D slow-motion shot of the heavy stainless steel whistle lifting off the nozzle as a thick white jet of steam shoots toward the ceiling",
       "callout": "PRESSURE REGULATOR",
       "sfx": "pop"
     },
     {
       "id": "beat_04",
-      "narration": "But if food clogs that tiny vent, pressure can't escape—rapidly slamming outward against the steel walls and rubber gasket.",
-      "video_prompt": "3D cutaway showing a clogged red particle blocking the vent while steam turns red and walls pulse outward, no subtitles, silent",
+      "narration": "But if food clogs that tiny hole, steam has nowhere to go—slamming against the steel lid until the metal begins to bulge.",
+      "video_prompt": "Dramatic 3D cross-section showing sticky red lentil food clogging the tiny nozzle while glowing red high-pressure waves make the steel cooker lid bulge and warp outward",
       "callout": "CLOGGED VENT DANGER",
       "sfx": "riser"
     },
     {
       "id": "beat_05",
-      "narration": "Before the lid can blow off, a soft metal safety plug in the handle melts and pops open—dumping steam instantly.",
-      "video_prompt": "3D close-up of the side safety valve plug popping open and blasting red pressure out safely, no subtitles, silent",
+      "narration": "Seconds before the lid can blast through your ceiling, a soft metal safety plug in the handle melts and pops open—dumping pressure fast.",
+      "video_prompt": "Dramatic slow-motion 3D close-up of the red-hot handle safety valve plug blowing open with an explosive burst of white steam while the 3D man ducks back in shock",
       "callout": "SAFETY VALVE POPS",
       "sfx": "thud"
     },
     {
       "id": "beat_06",
-      "narration": "That's why you never force a pressure cooker open until every ounce of steam—and pressure—drops to zero.",
-      "video_prompt": "3D camera pull-out showing the cooled safe cooker venting gentle final steam wisps, no subtitles, silent",
+      "narration": "That's why you never force a pressure cooker open until every last ounce of pressure drops to zero.",
+      "video_prompt": "Cinematic 3D pull-out in the warm kitchen as the steam clears and the relieved 3D man waits safely with hands off the cooled steel cooker",
       "callout": "WAIT FOR ZERO PSI",
       "sfx": "ding"
     }

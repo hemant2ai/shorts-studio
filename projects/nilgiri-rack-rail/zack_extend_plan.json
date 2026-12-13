@@ -1,0 +1,40 @@
+{
+  "slug": "nilgiri-rack-rail",
+  "title": "How India's Mountain Train Climbs Cliffs Without Slipping",
+  "workflow": "flow_zack_extend",
+  "part_01": {
+    "tool": "flow_generate",
+    "project": "nilgiri-rack-rail",
+    "type": "video",
+    "aspect_ratio": "9:16",
+    "model": "Omni 1.2 Flash",
+    "resolution": "720p",
+    "duration": 10,
+    "download_quality": "upscaled",
+    "on_screen_text": true,
+    "max_credits": 30,
+    "prompt": "zackdfilms on Nilgiri Mountain Railway Tooth-Track"
+  },
+  "extensions": [
+    {
+      "tool": "flow_extend",
+      "project": "nilgiri-rack-rail-extended",
+      "seconds": 10,
+      "download_quality": "upscaled",
+      "on_screen_text": true,
+      "raw": true,
+      "max_credits": 30,
+      "prompt": "zackdfilms \u2014 reveal the real physics mechanism behind it, keeping the same character and voice."
+    },
+    {
+      "tool": "flow_extend",
+      "project": "nilgiri-rack-rail-extended",
+      "seconds": 10,
+      "download_quality": "upscaled",
+      "on_screen_text": true,
+      "raw": true,
+      "max_credits": 30,
+      "prompt": "zackdfilms \u2014 crisp twist takeaway and clean loop ending with the same character."
+    }
+  ]
+}
