@@ -251,7 +251,7 @@ def clean_flow_master(
     out_path: Path | None = None,
     mark_cx: int | None = None,
     mark_cy: int | None = None,
-    mark_r: int = 27,
+    mark_r: int = 34,
 ) -> Path:
     """Remove Flow's bottom-right sparkle mark and upscale cleanly to 1080x1920 keeping native audio."""
     src = video_path.resolve()

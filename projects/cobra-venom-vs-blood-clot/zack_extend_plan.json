@@ -1,0 +1,31 @@
+{
+  "slug": "cobra-venom-vs-blood-clot",
+  "title": "What Russell's Viper Venom Does Inside Human Blood in 10 Seconds",
+  "workflow": "flow_zack_extend",
+  "credit_note": "360p (1 cr/s) + free local 1080p FFmpeg upscale",
+  "part_01": {
+    "tool": "flow_generate",
+    "project": "cobra-venom-vs-blood-clot",
+    "type": "video",
+    "aspect_ratio": "9:16",
+    "model": "Omni 1.2 Flash",
+    "resolution": "360p",
+    "duration": 7,
+    "download_quality": "original",
+    "on_screen_text": true,
+    "max_credits": 10,
+    "prompt": "zackdfilms on what Russell's viper venom does inside human blood in 10 seconds"
+  },
+  "extensions": [
+    {
+      "tool": "flow_extend",
+      "project": "cobra-venom-vs-blood-clot-extended",
+      "seconds": 8,
+      "download_quality": "original",
+      "on_screen_text": true,
+      "raw": true,
+      "max_credits": 8,
+      "prompt": "zackdfilms \u2014 reveal the real physics mechanism and complete the payoff with the same character and voice."
+    }
+  ]
+}

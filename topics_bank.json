@@ -109,6 +109,566 @@
       "viral_score": 93,
       "status": "queued",
       "backend": "threejs"
+    },
+    {
+      "slug": "spinal-reflex-burn-shortcut",
+      "title": "Why Your Hand Flinches Away Before Your Brain Even Feels the Burn",
+      "category": "Medical & Body",
+      "hook": "Touch a blazing hot pan and your hand jerks back BEFORE the pain signal ever reaches your brain.",
+      "zack_prompt": "zackdfilms on why your hand pulls away from a hot stove before your brain feels pain",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "diving-reflex-ice-water",
+      "title": "What Happens to Your Heart the Second Ice Water Hits Your Face",
+      "category": "Medical & Body",
+      "hook": "Splash freezing water on your face and an ancient underwater survival switch hijacks your heartbeat in half a second.",
+      "zack_prompt": "zackdfilms on what happens inside your body the moment freezing water hits your face",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "stomach-acid-vs-razor-blade",
+      "title": "Can Your Stomach Acid Actually Dissolve a Metal Razor Blade?",
+      "category": "Medical & Body",
+      "hook": "If someone accidentally swallowed a stainless-steel razor blade, your stomach turns into a literal acid tank.",
+      "zack_prompt": "zackdfilms on whether human stomach acid can dissolve a metal razor blade",
+      "viral_score": 99,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "photic-sneeze-sun-glitch",
+      "title": "Why Looking at Bright Sunlight Makes 1 in 4 People Sneeze",
+      "category": "Medical & Body",
+      "hook": "Step outside into bright sun and a crossed wire inside your skull tricks your nose into sneezing.",
+      "zack_prompt": "zackdfilms on why bright sunlight triggers an instant sneeze reflex inside your brain",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "cobra-venom-vs-blood-clot",
+      "title": "What Russell's Viper Venom Does Inside a Drop of Human Blood in 10 Seconds",
+      "category": "Medical & Body (India)",
+      "hook": "One drop of India's Russell's viper venom turns liquid blood inside your veins into solid jelly in seconds.",
+      "zack_prompt": "zackdfilms on what Russell's viper venom does inside human blood in 10 seconds",
+      "viral_score": 98,
+      "status": "produced",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "spine-gravity-taller-morning",
+      "title": "Why You Are Literally Shorter Every Night Before Bed",
+      "category": "Medical & Body",
+      "hook": "Every single day, Earth's gravity squishes the fluid discs in your spine until you shrink up to two centimeters.",
+      "zack_prompt": "zackdfilms on why gravity makes your spine shorter every night than in the morning",
+      "viral_score": 94,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "deep-sea-implosion-milliseconds",
+      "title": "Why a Deep-Sea Sub Implodes Faster Than Your Brain Can Feel Pain",
+      "category": "Extreme Survival",
+      "hook": "At 3,800 meters underwater, crushing ocean pressure collapses steel faster than a human nerve can fire.",
+      "zack_prompt": "zackdfilms on how fast a deep-sea submarine implodes compared to human pain nerves",
+      "viral_score": 99,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "submarine-flood-hatch-escape",
+      "title": "Why Sunken Sub Crews Must Flood Their Room Just to Escape",
+      "category": "Extreme Survival",
+      "hook": "Trapped on the ocean floor, the only way to push a submarine hatch open is filling your chamber with water first.",
+      "zack_prompt": "zackdfilms on why submarine crews flood the escape room underwater to open the hatch",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "sinking-car-window-pressure",
+      "title": "Why You Can't Open a Car Door Underwater\u2014And the 2-Second Escape",
+      "category": "Extreme Survival",
+      "hook": "Once a car hits deep water, tons of pressure weld the doors shut\u2014unless you break this specific window edge.",
+      "zack_prompt": "zackdfilms on why car doors lock shut underwater and how to escape a sinking car",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "lightning-skin-effect-monsoon",
+      "title": "Why Lightning Strips Victims' Clothes Off Without Burning Their Heart",
+      "category": "Extreme Survival (India)",
+      "hook": "When a monsoon bolt hits someone, electricity flashes over wet sweat and explodes clothes outward in a millisecond.",
+      "zack_prompt": "zackdfilms on how lightning travels over skin and vaporizes sweat in a fraction of a second",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "decompression-bends-soda-blood",
+      "title": "Why Rising Too Fast Underwater Turns Your Blood Into a Shaken Soda",
+      "category": "Extreme Survival",
+      "hook": "Come up from a deep dive too fast and dissolved nitrogen in your bloodstream pops open like shaken soda bubbles.",
+      "zack_prompt": "zackdfilms on why ascending too fast underwater makes nitrogen bubbles form in human blood",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "phineas-gage-iron-rod-brain",
+      "title": "How an Iron Rod Shot Through Phineas Gage's Skull\u2014and He Walked Away",
+      "category": "True Medical History",
+      "hook": "An explosion launched a 13-pound iron rod straight through his cheek and out his skull\u2014and he spoke minutes later.",
+      "zack_prompt": "zackdfilms on how Phineas Gage survived an iron rod blasting straight through his skull",
+      "viral_score": 99,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "buried-alive-safety-coffin-bell",
+      "title": "Why Victorian Coffins Had Bells Tied to the Corpse's Finger",
+      "category": "True Medical History",
+      "hook": "Doctors misdiagnosed comas so often in the 1800s that coffins were rigged with breathing tubes and graveyard bells.",
+      "zack_prompt": "zackdfilms on why 1800s safety coffins had ropes and bells attached to buried bodies",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "anatoli-bugorski-proton-beam",
+      "title": "What Happened When a Scientist Stuck His Head Inside a Particle Accelerator",
+      "category": "True Medical History",
+      "hook": "A beam of protons near light speed punched straight through his brain\u2014and left half his face frozen in time.",
+      "zack_prompt": "zackdfilms on what happened when a proton accelerator beam went through Anatoli Bugorski's head",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "space-pen-vs-graphite-fire",
+      "title": "Why Pencils in Space Could Actually Burn a Spacecraft Down",
+      "category": "True Engineering History",
+      "hook": "Everyone mocks NASA for not just using a pencil in zero gravity\u2014until floating graphite flakes touch live circuits.",
+      "zack_prompt": "zackdfilms on why floating pencil graphite in zero gravity is a deadly fire hazard in space",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "earth-stops-spinning-one-second",
+      "title": "What Would Happen If Earth Stopped Spinning for Just 1 Second",
+      "category": "What-If Scenarios",
+      "hook": "If Earth suddenly hit the brakes for a single second, everything not bolted to bedrock would fly east at 1,600 km/h.",
+      "zack_prompt": "zackdfilms on what happens the instant Earth stops spinning for one second",
+      "viral_score": 99,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "vacuum-exposure-boil-saliva",
+      "title": "What Happens to Your Body in Space Without a Suit for 15 Seconds",
+      "category": "What-If Scenarios",
+      "hook": "No, your head wouldn't explode in outer space\u2014first, your saliva starts boiling right on your tongue.",
+      "zack_prompt": "zackdfilms on what actually happens to a human body exposed to outer space without a suit",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "marble-black-hole-pocket",
+      "title": "What If a Black Hole the Size of a Marble Appeared in Your Room",
+      "category": "What-If Scenarios",
+      "hook": "A black hole no wider than a coin still weighs as much as the entire Earth\u2014and shreds everything in seconds.",
+      "zack_prompt": "zackdfilms on what happens if a coin-sized black hole suddenly appears in your bedroom",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "pistol-shrimp-sun-hot-bubble",
+      "title": "How a Tiny Shrimp Snaps Water Hotter Than the Sun's Surface",
+      "category": "Nature & Predators",
+      "hook": "One claw snap fires a bubble that collapses at 210 decibels and flashes nearly as hot as the sun.",
+      "zack_prompt": "zackdfilms on how a pistol shrimp snaps a cavitation bubble hotter than the surface of the sun",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "woodpecker-skull-rigid-myth",
+      "title": "How Woodpeckers Slam Into Trees at 1,200 Gs Without Brain Damage",
+      "category": "Nature & Predators",
+      "hook": "Scientists just proved woodpeckers do NOT have squishy shock-absorber skulls\u2014their stiff beak is why they survive.",
+      "zack_prompt": "zackdfilms on why woodpecker skulls have zero shock absorbers yet never get concussions",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "hummingbird-tongue-nectar-trap",
+      "title": "How A Hummingbird Drinks \ud83e\udd14",
+      "category": "Animals & Biomechanics",
+      "hook": "A hummingbird's tongue is NOT a straw—it splits into two microscopic traps that snap shut around nectar 20 times a second.",
+      "zack_prompt": "zackdfilms on how a hummingbird tongue splits open to trap nectar without sucking",
+      "viral_score": 99,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "octopus-skin-pixel-camouflage",
+      "title": "How An Octopus Changes Color \ud83d\ude2e",
+      "category": "Animals & Biomechanics",
+      "hook": "Tiny pigment sacs under an octopus's skin stretch like living pixels to match coral in a fraction of a second.",
+      "zack_prompt": "zackdfilms on how octopus skin cells stretch like pixels for instant camouflage",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "spider-avoids-own-sticky-web",
+      "title": "How A Spider Avoids Its Own Web \ud83e\udd14",
+      "category": "Animals & Biomechanics",
+      "hook": "Not every strand of a spiderweb is sticky—and special oily leg claws keep the spider walking safely between glue drops.",
+      "zack_prompt": "zackdfilms on why a spider never gets stuck in its own sticky web",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "cookiecutter-shark-plug-bite",
+      "title": "How Tiny Sharks Bite Chunks Out Of Whales \ud83d\ude31",
+      "category": "Animals & Biomechanics",
+      "hook": "A 50-centimeter shark suctions onto giant whales, spins its serrated lower teeth, and scoops out a perfect circle of flesh.",
+      "zack_prompt": "zackdfilms on how a cookiecutter shark suctions and carves circular bites out of whales",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "giraffe-heart-pressure-valves",
+      "title": "How A Giraffe's Heart Pumps Blood To Its Head \ud83d\ude2e",
+      "category": "Animals & Biomechanics",
+      "hook": "With blood pressure twice a human's, why doesn't a giraffe's brain explode the second it bends down to drink water?",
+      "zack_prompt": "zackdfilms on how a giraffe neck stops its brain from bursting when drinking water",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "sea-turtle-3d-printed-flipper",
+      "title": "Sea Turtle Gets A Custom Titanium Flipper \ud83d\ude22",
+      "category": "Animal Rescue & Tech",
+      "hook": "After losing its front flipper, marine engineers scanned the bone and fitted an injured sea turtle with a working prosthetic.",
+      "zack_prompt": "zackdfilms on how engineers 3D printed a working titanium prosthetic flipper for a sea turtle",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "chainsaw-pants-kevlar-jam",
+      "title": "How Chainsaw Pants Stop A Blade In Milliseconds \ud83d\ude28",
+      "category": "Everyday Safety & Mechanics",
+      "hook": "The instant a spinning chainsaw cuts the outer cloth, hundreds of tough synthetic fibers explode outward and jam the sprocket solid.",
+      "zack_prompt": "zackdfilms on how chainsaw chaps fibers jam a spinning saw motor in milliseconds",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "airplane-window-bleed-hole",
+      "title": "Why Airplane Windows Have A Tiny Hole \ud83e\udd14",
+      "category": "Everyday Safety & Mechanics",
+      "hook": "At 35,000 feet, that tiny pinhole between three glass panes keeps the cabin pressure from shattering the window you're looking through.",
+      "zack_prompt": "zackdfilms on what the tiny bleed hole in an airplane window actually does at 35000 feet",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "fire-sprinkler-glass-bulb",
+      "title": "How Fire Sprinklers Know Which Room Is Burning \ud83d\ude2e",
+      "category": "Everyday Safety & Mechanics",
+      "hook": "Movies lied—pulling an alarm does nothing; heat expands liquid inside a tiny glass vial until ONLY that room's head pops open.",
+      "zack_prompt": "zackdfilms on how the tiny liquid glass bulb inside a fire sprinkler triggers automatically",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "zipper-interlocking-teeth-lock",
+      "title": "How A Zipper Actually Locks Together \ud83e\udd14",
+      "category": "Everyday Safety & Mechanics",
+      "hook": "Inside the tiny Y-shaped metal slider, alternating hooks wedge at a precise angle so neither side can pull apart.",
+      "zack_prompt": "zackdfilms 3D macro cutaway on how a zipper slider locks tiny metal teeth together",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "seatbelt-pendulum-crash-lock",
+      "title": "How A Seatbelt Locks In A Crash \ud83d\ude28",
+      "category": "Everyday Safety & Mechanics",
+      "hook": "Pull gently and the spool spins free—slam the brakes and a weighted pendulum swings forward to jam steel teeth in milliseconds.",
+      "zack_prompt": "zackdfilms 3D cutaway on how a car seatbelt ratchet locks instantly during a crash",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "why-supermarkets-hide-the-milk",
+      "title": "Why Supermarkets Always Hide The Milk \ud83e\udd14",
+      "category": "Business & Psychology",
+      "hook": "Every store puts dairy in the farthest corner for one reason: forcing you past hundreds of high-margin impulse traps.",
+      "zack_prompt": "zackdfilms 3D cutaway on why supermarkets hide milk in the back corner to trap shoppers",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "free-samples-reciprocity-trap",
+      "title": "Why Free Samples Trick Your Brain Into Buying \ud83d\ude2e",
+      "category": "Business & Psychology",
+      "hook": "The moment you swallow a tiny free bite, your brain triggers an ancient guilt debt called reciprocity—spiking sales by over 50%.",
+      "zack_prompt": "zackdfilms on the psychology of why free food samples make shoppers buy more",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "zeigarnik-unfinished-task-brain",
+      "title": "Why Unfinished Tasks Haunt Your Brain \ud83e\udd14",
+      "category": "Business & Psychology",
+      "hook": "A waitress who forgot every paid bill remembered complex unpaid orders effortlessly—because your brain refuses to close open loops.",
+      "zack_prompt": "zackdfilms on why your brain obsesses over unfinished tasks until you complete them",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "drop-coin-tunnel-through-earth",
+      "title": "What If You Dropped A Coin Through The Earth? \ud83e\udd2f",
+      "category": "What-If Scenarios",
+      "hook": "Drop a coin straight down a tube through Earth's center and gravity flips halfway—turning it into an endless 42-minute boomerang.",
+      "zack_prompt": "zackdfilms on what happens if you drop a coin through a tunnel straight through Earth",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "glass-bones-what-if-body",
+      "title": "What If Your Bones Were Made Of Glass? \ud83d\ude28",
+      "category": "What-If Scenarios",
+      "hook": "Glass is stiffer than steel under slow pressure—until a single missed stair step turns your femur into razor shards.",
+      "zack_prompt": "zackdfilms 3D X-ray on what happens the instant you jump if your bones were glass",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "boston-molasses-flood-1919",
+      "title": "The Deadly 25-Foot Wave Of Hot Molasses \ud83d\ude28",
+      "category": "Odd History",
+      "hook": "In 1919 a two-million-gallon tank burst in Boston, unleashing a 35 mph tidal wave of sticky molasses through city streets.",
+      "zack_prompt": "zackdfilms on the 1919 Boston Molasses Flood tidal wave disaster",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "night-shift-elevator-11th-floor",
+      "title": "The Night-Shift Elevator (Fiction) \ud83d\ude28",
+      "category": "Micro-Fiction & Mystery",
+      "hook": "The lobby panel only had ten buttons, yet every night at 3 AM the display ticked up to eleven and the doors slid open.",
+      "zack_prompt": "zackdfilms creepy 3D fiction story about a night guard entering an elevator with a secret 11th floor",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "himalayas-flattened-monsoon",
+      "title": "What If the Himalayas Were Flattened? \ud83e\udd2f",
+      "category": "Indian What-If",
+      "hook": "Flatten India's northern wall and the monsoon shoots straight into Tibet, turning fertile plains into desert.",
+      "zack_prompt": "zackdfilms on what happens to India monsoon and climate if the Himalayas were flattened",
+      "viral_score": 98,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "no-monsoon-5-years",
+      "title": "What If India Had No Monsoon for 5 Years? \ud83d\ude31",
+      "category": "Indian What-If",
+      "hook": "India runs on a four-month rain promise—break that promise for five years and rivers vanish beneath cracked clay.",
+      "zack_prompt": "zackdfilms on what happens across India if monsoon rains stop completely for five years",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "indian-plate-splits-two",
+      "title": "What If the Indian Plate Split in Two? \ud83e\udd2f",
+      "category": "Indian What-If",
+      "hook": "Tectonic stress has pushed India north for 60 million years—split it down the middle and an ocean rushes across the Deccan.",
+      "zack_prompt": "zackdfilms 3D cutaway on what happens if the Indian tectonic plate splits in two",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "ganga-flowed-backwards",
+      "title": "What If the Ganga Flowed Backwards? \ud83d\ude2e",
+      "category": "Indian What-If",
+      "hook": "Reverse India's longest sacred river overnight and northern plains drain while the Himalayas flood upward.",
+      "zack_prompt": "zackdfilms on what happens across India if the Ganga river suddenly flowed backwards",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "western-ghats-disappeared",
+      "title": "What If the Western Ghats Disappeared? \ud83e\udd14",
+      "category": "Indian What-If",
+      "hook": "Erase one coastal mountain wall and Mumbai's floods dry up while rain shoots past the Deccan.",
+      "zack_prompt": "zackdfilms on how disappearing Western Ghats mountains would reshape India rainfall",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "indian-sand-frying-physics",
+      "title": "How Boiling Sand Fries Snacks Without Oil \ud83d\ude2e",
+      "category": "How It Works (India)",
+      "hook": "Street vendors dump raw dough into scorching black sand—yet not a single grain sticks while steam puffs it crisp.",
+      "zack_prompt": "zackdfilms 3D macro cutaway on how Indian hot sand frying puffs snacks crispy without oil",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "upi-payment-under-hood",
+      "title": "How Your UPI Payment Hits in 1 Second \u26a1",
+      "category": "How It Works (India)",
+      "hook": "You scan a chai-stall QR code—in 800 milliseconds encrypted packets hop across servers, switches, and two banks.",
+      "zack_prompt": "zackdfilms 3D animation on what happens inside servers during a 1 second Indian UPI scan payment",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "indian-railways-wiring-train",
+      "title": "How Trains Electrify 45,000 km Without Stopping \ud83d\ude2e",
+      "category": "How It Works (India)",
+      "hook": "Special Indian Railways wiring trains drill masts and string high-voltage copper overhead while express trains keep rolling.",
+      "zack_prompt": "zackdfilms 3D animation on how Indian Railways automatic wiring trains electrify live tracks",
+      "viral_score": 94,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "slbc-tunnel-flood-escape",
+      "title": "The Man Who Outran a 14 km Tunnel Flood \ud83d\ude31",
+      "category": "Indian Survival",
+      "hook": "When a wall of mud and river water roared inside a mountain tunnel, one worker stayed alive 14 kilometers underground.",
+      "zack_prompt": "zackdfilms 3D survival animation on outrunning a sudden muddy flood deep inside an Indian mountain tunnel",
+      "viral_score": 97,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "septictank-6hr-buried-rescue",
+      "title": "Buried Neck-Deep for 6 Hours \ud83d\ude22",
+      "category": "Indian Survival",
+      "hook": "Collapsing wet earth pinned a worker up to his chin—rescuers had to pipe oxygen down as sand squeezed his chest.",
+      "zack_prompt": "zackdfilms 3D cutaway on why wet earth crushes lungs when buried neck-deep and how rescuers save you",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "indian-crows-smarter-monkeys",
+      "title": "Why Indian Crows Outsmart Monkeys \ud83e\udd14",
+      "category": "Indian Wildlife & Nature",
+      "hook": "City crows drop walnuts into oncoming traffic and fish food packets with bent wires while monkeys watch baffled.",
+      "zack_prompt": "zackdfilms on how urban Indian crows use passing car wheels as nutcrackers",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "leopard-mumbai-highrise",
+      "title": "How a Leopard Lived Inside a Mumbai Tower \ud83d\ude28",
+      "category": "Indian Wildlife & Nature",
+      "hook": "Right beside concrete apartments in Mumbai, wild leopards navigate staircases silently at night without disturbing neighbors.",
+      "zack_prompt": "zackdfilms 3D cutaway on how Mumbai leopards silently navigate apartment stairwells at night",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "jugaad-cooler-transformer",
+      "title": "The Cooler-Cooled Transformer (Patent Pending) \ud83d\ude05",
+      "category": "Jugaad Patent Pending",
+      "hook": "When summer heat pushes power transformers past boiling, linemen strap a desert air cooler straight onto the metal tank.",
+      "zack_prompt": "zackdfilms comedic 3D invention showcase of an Indian desert air cooler strapped to a buzzing street transformer",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "jugaad-shovel-roti-maker",
+      "title": "The Shovel Roti Maker (Patent Pending) \ud83e\udd14",
+      "category": "Jugaad Patent Pending",
+      "hook": "Zero tawa in sight—construction crews scrub a steel shovel clean over firewood and puff fresh rotis in seconds.",
+      "zack_prompt": "zackdfilms comedic 3D animation of baking puffy rotis directly on a heated steel construction shovel",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "jugaad-diesel-car-shake",
+      "title": "The 8-Litre Diesel Shake (Patent Pending) \ud83d\ude05",
+      "category": "Jugaad Patent Pending",
+      "hook": "Jump on your car bumper at the pump and trapped air pockets burp out so extra diesel sloshes into the tank.",
+      "zack_prompt": "zackdfilms 3D X-ray cutaway showing trapped air bubbles escaping a car fuel tank when bouncing the bumper",
+      "viral_score": 96,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "isro-pushpak-reusable-rocket",
+      "title": "How ISRO's Winged Rocket Lands Like a Plane \ud83d\ude80",
+      "category": "India 2030+ Tech",
+      "hook": "Dropped mid-air with zero pilot inside, India's Pushpak spaceplane steers across crosswinds onto a concrete runway by itself.",
+      "zack_prompt": "zackdfilms 3D animation of India Pushpak winged spaceplane autonomously landing on a runway",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "india-semiconductor-chip-fab",
+      "title": "How India Turns Sand Into Microchips \ud83e\udd14",
+      "category": "India 2030+ Tech",
+      "hook": "Purified quartz sand gets melted into a silicon crystal and carved by invisible UV lasers smaller than a virus.",
+      "zack_prompt": "zackdfilms 3D macro zoom turning pure quartz sand into microscopic etched silicon microchip transistors",
+      "viral_score": 95,
+      "status": "queued",
+      "backend": "flow_zack_extend"
+    },
+    {
+      "slug": "solar-panel-to-ceiling-fan",
+      "title": "How Sunlight Runs Your Ceiling Fan \ud83d\ude2e",
+      "category": "India 2030+ Tech",
+      "hook": "One photon knocks loose one electron inside rooftop silicon—flipping from DC to AC fast enough to spin your bedroom fan.",
+      "zack_prompt": "zackdfilms 3D X-ray cutaway following sunlight photons knocking electrons from rooftop solar panels into a spinning ceiling fan",
+      "viral_score": 94,
+      "status": "queued",
+      "backend": "flow_zack_extend"
     }
   ]
 }
