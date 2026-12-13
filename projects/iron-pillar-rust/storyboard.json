@@ -1,0 +1,50 @@
+{
+  "title": "Why Delhi's 1,600-Year-Old Iron Pillar Refuses To Rust",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "style_prefix": "Clean stylized 3D CGI metallurgy physics render, vertical 9:16, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "Leave ordinary iron out in Delhi's monsoons and it flakes into orange rust within months—yet this 6-ton pillar hasn't rusted in 1,600 years.",
+      "video_prompt": "3D dark metallic iron pillar standing tall under falling blue monsoon rain droplets, no subtitles, silent",
+      "callout": "1,600 YEARS RUST-FREE",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Normally, oxygen and rainwater chew straight through modern steel, splitting off brittle flakes that expose fresh metal below.",
+      "video_prompt": "Macro 3D comparison of ordinary steel bar corroding and flaking orange rust under raindrops, no subtitles, silent",
+      "callout": "NORMAL STEEL FAILS",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "When scientists tested the 7-meter Gupta pillar, they found 99.7% wrought iron packed with an unusual trace of phosphorus.",
+      "video_prompt": "Macro 3D cutaway inside the iron pillar revealing glowing gold phosphorus atoms inside the iron lattice, no subtitles, silent",
+      "callout": "0.25% PHOSPHORUS",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_04",
+      "narration": "As monsoon rain hits the surface, that phosphorus reacts with iron and oxygen to grow an ultra-thin crystalline film called misawite.",
+      "video_prompt": "3D animation of raindrops sparking a glowing cyan-amber crystalline misawite shield wrapping the pillar surface, no subtitles, silent",
+      "callout": "MISAWITE SHIELD",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_05",
+      "narration": "Instead of flaking away, this microscopic armor seals the pillar tight—so oxygen and water literally bounce off harmlessly.",
+      "video_prompt": "3D macro shot of water and oxygen spheres bouncing harmlessly off the glowing sealed surface layer, no subtitles, silent",
+      "callout": "SELF-SEALING ARMOR",
+      "sfx": "tick"
+    },
+    {
+      "id": "beat_06",
+      "narration": "Built without modern paint or stainless alloys, Delhi's Iron Pillar turns harsh weather itself into its permanent shield.",
+      "video_prompt": "Smooth upward 3D orbit along the gleaming 7-meter Iron Pillar in golden sunlight, no subtitles, silent",
+      "callout": "ANCIENT METALLURGY",
+      "sfx": "ding"
+    }
+  ]
+}

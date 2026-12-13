@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0b1424; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script src="../../vendor/three.min.js"></script>
+  <script>
+    const W = 540, H = 960;
+    const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1424);
+    scene.fog = new THREE.Fog(0x0b1424, 10, 26);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+    const camTarget = new THREE.Vector3(0, 0.4, 0);
+
+    scene.add(new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.95));
+    const sun = new THREE.DirectionalLight(0xffdfb0, 1.85);
+    sun.position.set(-5, 8, 5);
+    scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 0.85);
+    rim.position.set(6, 3, -5);
+    scene.add(rim);
+
+    function box(w, h, d, color, x, y, z, opts = {}) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({
+          color,
+          roughness: opts.roughness ?? 0.55,
+          metalness: opts.metalness ?? 0.05,
+          emissive: opts.emissive ?? 0x000000,
+          emissiveIntensity: opts.emissiveIntensity ?? 0,
+          transparent: opts.opacity !== undefined,
+          opacity: opts.opacity ?? 1,
+        })
+      );
+      m.position.set(x, y, z);
+      scene.add(m);
+      return m;
+    }
+
+    // --- 1. Water Tank Cutaway (Beat 1: Sink vs Float) ---
+    const tankGroup = new THREE.Group();
+    scene.add(tankGroup);
+    const tankWater = new THREE.Mesh(
+      new THREE.BoxGeometry(3.4, 2.2, 2.0),
+      new THREE.MeshStandardMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.42, roughness: 0.15 })
+    );
+    tankWater.position.set(0, 0.0, 0);
+    tankGroup.add(tankWater);
+
+    const heavyBrick = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 0.42, 0.52),
+      new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.7 })
+    );
+    tankGroup.add(heavyBrick);
+
+    const floatBrick = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 0.42, 0.52),
+      new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.85, emissive: 0xf59e0b, emissiveIntensity: 0.15 })
+    );
+    tankGroup.add(floatBrick);
+
+    // --- 2. Ramappa Temple + Sandbox Foundation (Beats 2, 3, 5, 6, 7) ---
+    const templeGroup = new THREE.Group();
+    scene.add(templeGroup);
+
+    const bedrock = new THREE.Mesh(
+      new THREE.BoxGeometry(6.4, 0.7, 4.4),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
+    );
+    bedrock.position.set(0, -1.65, 0);
+    templeGroup.add(bedrock);
+
+    const sandBed = new THREE.Mesh(
+      new THREE.BoxGeometry(4.6, 0.75, 3.6),
+      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.85 })
+    );
+    sandBed.position.set(0, -0.92, 0);
+    templeGroup.add(sandBed);
+
+    const softMud = new THREE.Mesh(
+      new THREE.BoxGeometry(6.4, 0.55, 4.4),
+      new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.9 })
+    );
+    softMud.position.set(0, -0.35, 0);
+    templeGroup.add(softMud);
+
+    // Stepped Kakatiya Shikharam tower
+    const tower = new THREE.Group();
+    templeGroup.add(tower);
+    const tierColors = [0xd6b08a, 0xc99f77, 0xd8b48e, 0xe2c39d, 0xf3d7b6];
+    for (let t = 0; t < 5; t++) {
+      const s = 2.6 - t * 0.42;
+      const tier = new THREE.Mesh(
+        new THREE.BoxGeometry(s, 0.48, s),
+        new THREE.MeshStandardMaterial({ color: tierColors[t], roughness: 0.65 })
+      );
+      tier.position.set(0, 0.18 + t * 0.46, 0);
+      tower.add(tier);
+    }
+    const kalasha = new THREE.Mesh(
+      new THREE.ConeGeometry(0.28, 0.65, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.65, roughness: 0.25 })
+    );
+    kalasha.position.set(0, 2.55, 0);
+    tower.add(kalasha);
+
+    // Seismic shockwave rings under sandbox (Beat 6)
+    const waves = [];
+    for (let w = 0; w < 3; w++) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.6, 0.055, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 2.2 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(0, -1.2, 0);
+      templeGroup.add(ring);
+      waves.push(ring);
+    }
+
+    // --- 3. Macro Porous Brick Cutaway (Beat 4) ---
+    const macroGroup = new THREE.Group();
+    scene.add(macroGroup);
+    const macroBrick = new THREE.Mesh(
+      new THREE.BoxGeometry(2.6, 1.3, 1.5),
+      new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85, transparent: true, opacity: 0.72 })
+    );
+    macroGroup.add(macroBrick);
+    const pores = [];
+    for (let i = 0; i < 24; i++) {
+      const px = ((i % 4) - 1.5) * 0.52;
+      const py = (Math.floor(i / 4) % 3 - 1) * 0.34;
+      const pz = (Math.floor(i / 12) - 0.5) * 0.55;
+      const pore = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 12, 10),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.5 })
+      );
+      pore.position.set(px, py, pz);
+      macroGroup.add(pore);
+      pores.push(pore);
+    }
+
+    let beatMap = {};
+    window.initScene = (tl) => {
+      beatMap = {};
+      for (const b of tl.beats) beatMap[b.id] = b;
+    };
+
+    const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    const camKeyframes = [
+      ["beat_01", [-2.6, 1.2, 4.6], [1.6, 0.8, 4.4], [0, 0.1, 0]],
+      ["beat_02", [-4.8, 2.2, 5.2], [-3.2, 1.8, 4.6], [0, 0.9, 0]],
+      ["beat_03", [-2.8, 0.2, 4.6], [-2.2, -0.2, 4.2], [0, -0.1, 0]],
+      ["beat_04", [-2.2, 0.8, 3.6], [2.2, 0.5, 3.6], [0, 0, 0]],
+      ["beat_05", [3.2, 2.4, 4.2], [2.2, 1.8, 4.8], [0, 1.2, 0]],
+      ["beat_06", [-2.4, -0.6, 4.5], [2.0, -0.5, 4.6], [0, -0.7, 0]],
+      ["beat_07", [3.6, 2.2, 5.4], [-4.0, 2.6, 6.2], [0, 0.9, 0]],
+    ];
+
+    window.renderFrame = (t) => {
+      const b1 = beatMap["beat_01"] || { start: 0, end: 6 };
+      const b3 = beatMap["beat_03"] || { start: 11, end: 17 };
+      const b4 = beatMap["beat_04"] || { start: 17, end: 23 };
+      const b5 = beatMap["beat_05"] || { start: 23, end: 29 };
+      const b6 = beatMap["beat_06"] || { start: 29, end: 35 };
+
+      // Visibility switches cleanly by beat
+      tankGroup.visible = t < b1.end;
+      macroGroup.visible = t >= b4.start && t < b5.start;
+      templeGroup.visible = !tankGroup.visible && !macroGroup.visible;
+
+      if (tankGroup.visible) {
+        const p = smooth((t - b1.start) / Math.max(0.5, b1.end - b1.start - 0.5));
+        heavyBrick.position.set(-0.75, lerp(1.3, -0.82, p), 0);
+        heavyBrick.rotation.z = p * 0.25;
+        floatBrick.position.set(0.75, lerp(1.3, 0.92, Math.min(1, p * 1.4)) + 0.07 * Math.sin(t * 5), 0);
+      }
+
+      if (macroGroup.visible) {
+        macroGroup.rotation.y = (t - b4.start) * 0.35;
+        for (let i = 0; i < pores.length; i++) {
+          const s = 0.85 + 0.25 * Math.sin(t * 6 + i);
+          pores[i].scale.set(s, s, s);
+        }
+      }
+
+      if (templeGroup.visible) {
+        if (t >= b3.start && t < b4.start) {
+          const p = smooth((t - b3.start) / Math.max(0.5, b3.end - b3.start));
+          tower.position.y = lerp(0, -0.32, p);
+          tower.rotation.z = lerp(0, 0.16, p) + 0.03 * Math.sin(t * 25);
+          softMud.material.color.setHex(0x7f1d1d);
+        } else {
+          tower.position.y = 0;
+          tower.rotation.z = (t >= b6.start && t < b6.end) ? 0.025 * Math.sin(t * 14) : 0;
+          softMud.material.color.setHex(0x57534e);
+        }
+        for (let w = 0; w < waves.length; w++) {
+          waves[w].visible = t >= b6.start && t < b6.end;
+          if (waves[w].visible) {
+            const cyc = ((t - b6.start) * 0.9 + w / 3) % 1.0;
+            const sc = 0.6 + cyc * 3.8;
+            waves[w].scale.set(sc, sc, 1);
+          }
+        }
+      }
+
+      let active = camKeyframes[camKeyframes.length - 1];
+      let curBeat = beatMap[active[0]] || { start: 0, end: 1 };
+      for (const kf of camKeyframes) {
+        const b = beatMap[kf[0]];
+        if (b && t >= b.start && t <= b.end) { active = kf; curBeat = b; break; }
+      }
+      const prog = smooth((t - curBeat.start) / Math.max(0.1, curBeat.end - curBeat.start));
+      camera.position.set(
+        lerp(active[1][0], active[2][0], prog),
+        lerp(active[1][1], active[2][1], prog),
+        lerp(active[1][2], active[2][2], prog)
+      );
+      camTarget.set(active[3][0], active[3][1], active[3][2]);
+      camera.lookAt(camTarget);
+
+      renderer.render(scene, camera);
+    };
+
+    window.streamAllFrames = async (tl, totalFrames, fps, uploadUrl, doneUrl) => {
+      window.initScene(tl);
+      const canvas = renderer.domElement;
+      for (let i = 0; i < totalFrames; i++) {
+        window.renderFrame(i / fps);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.90));
+        await fetch(uploadUrl, { method: "POST", body: blob });
+      }
+      await fetch(doneUrl, { method: "POST", body: "ok" });
+    };
+  </script>
+</body>
+</html>

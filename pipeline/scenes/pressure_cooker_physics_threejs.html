@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0f172a; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script src="../../vendor/three.min.js"></script>
+  <script>
+    const W = 540, H = 960;
+    const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f172a);
+    scene.fog = new THREE.Fog(0x0f172a, 10, 25);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+    const camTarget = new THREE.Vector3(0, 0.2, 0);
+
+    scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x1e293b, 0.95));
+    const key = new THREE.DirectionalLight(0xffffff, 1.9);
+    key.position.set(4, 7, 5);
+    scene.add(key);
+    const stoveGlow = new THREE.PointLight(0x38bdf8, 2.2, 6);
+    stoveGlow.position.set(0, -1.35, 0.6);
+    scene.add(stoveGlow);
+
+    // Stove burner ring
+    const burner = new THREE.Mesh(
+      new THREE.TorusGeometry(0.95, 0.08, 12, 32),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 2.5 })
+    );
+    burner.rotation.x = Math.PI / 2;
+    burner.position.set(0, -1.22, 0);
+    scene.add(burner);
+
+    // Cutaway Stainless Steel Pressure Cooker Body (front half open to show steam)
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.24, side: THREE.DoubleSide });
+    const potWall = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.18, 1.15, 1.85, 32, 1, true, Math.PI * 0.35, Math.PI * 1.3),
+      steelMat
+    );
+    potWall.position.set(0, -0.1, 0);
+    scene.add(potWall);
+
+    const potBottom = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.12, 32), steelMat);
+    potBottom.position.set(0, -1.0, 0);
+    scene.add(potBottom);
+
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.14, 32), steelMat);
+    lid.position.set(0, 0.86, 0);
+    scene.add(lid);
+
+    // Rubber gasket ring
+    const gasket = new THREE.Mesh(
+      new THREE.TorusGeometry(1.19, 0.055, 10, 32),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 })
+    );
+    gasket.rotation.x = Math.PI / 2;
+    gasket.position.set(0, 0.78, 0);
+    scene.add(gasket);
+
+    // Black handle + Red Safety Fusible Valve Plug (Beat 5)
+    const handle = new THREE.Mesh(
+      new THREE.BoxGeometry(1.1, 0.18, 0.28),
+      new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.6 })
+    );
+    handle.position.set(1.68, 0.84, 0);
+    scene.add(handle);
+
+    const safetyPlug = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 0.22, 16),
+      new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.1, metalness: 0.4 })
+    );
+    safetyPlug.position.set(0.75, 0.94, 0.35);
+    scene.add(safetyPlug);
+
+    // Top Vent Nozzle + Steel Whistle Weight (Beats 1, 3, 4)
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.32, 16), steelMat);
+    nozzle.position.set(0, 1.04, 0);
+    scene.add(nozzle);
+
+    const whistle = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.42, 20), steelMat);
+    whistle.position.set(0, 1.25, 0);
+    scene.add(whistle);
+
+    // Clog particle blocking nozzle (Beat 4)
+    const clog = new THREE.Mesh(
+      new THREE.SphereGeometry(0.12, 12, 10),
+      new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 1.5 })
+    );
+    clog.position.set(0, 1.06, 0);
+    scene.add(clog);
+
+    // Boiling water layer inside pot
+    const water = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.12, 1.10, 0.65, 28),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.55, roughness: 0.15 })
+    );
+    water.position.set(0, -0.62, 0);
+    scene.add(water);
+
+    // Steam spheres inside pot
+    const steamMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xf97316, emissiveIntensity: 1.5 });
+    const steamMols = [];
+    for (let i = 0; i < 28; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), steamMat);
+      scene.add(m);
+      steamMols.push({
+        mesh: m,
+        vx: Math.sin(i * 2.1) * 1.4,
+        vy: 1.2 + (i % 5) * 0.35,
+        vz: Math.cos(i * 1.7) * 1.4,
+        phase: i * 0.37,
+      });
+    }
+
+    // Vent jet puffs (Beat 3 top jet / Beat 5 safety plug jet)
+    const jets = [];
+    for (let i = 0; i < 14; i++) {
+      const j = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xe2e8f0, emissiveIntensity: 1.0, transparent: true, opacity: 0.8 })
+      );
+      scene.add(j);
+      jets.push({ mesh: j, phase: i / 14 });
+    }
+
+    let beatMap = {};
+    window.initScene = (tl) => {
+      beatMap = {};
+      for (const b of tl.beats) beatMap[b.id] = b;
+    };
+    const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    const camKeyframes = [
+      ["beat_01", [-3.0, 0.9, 4.4], [-2.0, 1.2, 4.0], [0, 0.2, 0]],
+      ["beat_02", [-1.6, 0.3, 3.2], [1.4, 0.5, 3.1], [0, 0.1, 0]],
+      ["beat_03", [-1.4, 1.5, 2.2], [1.2, 1.7, 2.3], [0, 1.3, 0]],
+      ["beat_04", [0.8, 0.9, 2.8], [-1.2, 1.1, 2.6], [0, 0.6, 0]],
+      ["beat_05", [2.0, 1.5, 2.3], [1.4, 1.8, 2.0], [0.75, 1.1, 0.35]],
+      ["beat_06", [2.6, 1.4, 4.2], [-3.0, 1.6, 4.8], [0, 0.2, 0]],
+    ];
+
+    window.renderFrame = (t) => {
+      const b3 = beatMap["beat_03"] || { start: 11, end: 17 };
+      const b4 = beatMap["beat_04"] || { start: 17, end: 23 };
+      const b5 = beatMap["beat_05"] || { start: 23, end: 29 };
+      const b6 = beatMap["beat_06"] || { start: 29, end: 35 };
+
+      const danger = t >= b4.start && t < b5.start + 0.5;
+      steamMat.color.setHex(danger ? 0xef4444 : 0xfb923c);
+      steamMat.emissive.setHex(danger ? 0xdc2626 : 0xf97316);
+      steamMat.emissiveIntensity = danger ? 2.8 : 1.5;
+
+      // Whistle bounce on Beat 1 & 3
+      const whistleLift = (t >= b3.start && t < b4.start)
+        ? 0.24 + 0.08 * Math.sin(t * 26)
+        : (t < b3.start ? 0.04 * Math.max(0, Math.sin(t * 10)) : 0.0);
+      whistle.position.y = 1.25 + whistleLift;
+
+      // Clog on Beat 4
+      clog.visible = danger;
+
+      // Safety plug pops on Beat 5+
+      if (t >= b5.start) {
+        const popP = smooth((t - b5.start) / 0.45);
+        safetyPlug.position.y = lerp(0.94, 1.55, popP);
+      } else {
+        safetyPlug.position.y = 0.94;
+      }
+
+      // Pot subtle pressure pulse during danger
+      const potScale = danger ? 1.0 + 0.03 * Math.sin(t * 28) : 1.0;
+      potWall.scale.set(potScale, 1.0, potScale);
+
+      // Steam molecules bouncing inside
+      const speedMult = danger ? 2.4 : (t >= b6.start ? 0.4 : 1.2);
+      for (const m of steamMols) {
+        const tt = t * speedMult + m.phase;
+        const x = Math.sin(tt * m.vx) * 0.85;
+        const y = -0.25 + ((Math.sin(tt * m.vy) + 1) * 0.5) * 0.95;
+        const z = Math.cos(tt * m.vz) * 0.85;
+        m.mesh.position.set(x, y, z);
+      }
+
+      // Vent steam jets (top whistle in Beat 3, safety plug in Beat 5, gentle in Beat 6)
+      for (const j of jets) {
+        const cyc = (t * 1.6 + j.phase) % 1.0;
+        if (t >= b3.start && t < b4.start) {
+          j.mesh.visible = true;
+          j.mesh.position.set(Math.sin(j.phase * 12) * 0.25 * cyc, 1.25 + cyc * 1.8, Math.cos(j.phase * 12) * 0.25 * cyc);
+          j.mesh.scale.setScalar(0.5 + cyc * 1.4);
+        } else if (t >= b5.start && t < b6.end) {
+          const hScale = t >= b6.start ? 0.8 : 1.9;
+          j.mesh.visible = true;
+          j.mesh.position.set(0.75 + Math.sin(j.phase * 10) * 0.2 * cyc, 1.0 + cyc * hScale, 0.35 + Math.cos(j.phase * 10) * 0.2 * cyc);
+          j.mesh.scale.setScalar(0.5 + cyc * 1.3);
+        } else {
+          j.mesh.visible = false;
+        }
+      }
+
+      let active = camKeyframes[camKeyframes.length - 1];
+      let curBeat = beatMap[active[0]] || { start: 0, end: 1 };
+      for (const kf of camKeyframes) {
+        const b = beatMap[kf[0]];
+        if (b && t >= b.start && t <= b.end) { active = kf; curBeat = b; break; }
+      }
+      const prog = smooth((t - curBeat.start) / Math.max(0.1, curBeat.end - curBeat.start));
+      camera.position.set(
+        lerp(active[1][0], active[2][0], prog),
+        lerp(active[1][1], active[2][1], prog),
+        lerp(active[1][2], active[2][2], prog)
+      );
+      camTarget.set(active[3][0], active[3][1], active[3][2]);
+      camera.lookAt(camTarget);
+
+      renderer.render(scene, camera);
+    };
+
+    window.streamAllFrames = async (tl, totalFrames, fps, uploadUrl, doneUrl) => {
+      window.initScene(tl);
+      const canvas = renderer.domElement;
+      for (let i = 0; i < totalFrames; i++) {
+        window.renderFrame(i / fps);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.90));
+        await fetch(uploadUrl, { method: "POST", body: blob });
+      }
+      await fetch(doneUrl, { method: "POST", body: "ok" });
+    };
+  </script>
+</body>
+</html>

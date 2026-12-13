@@ -23,6 +23,12 @@ from storyboard_tools import (
     import_clips_from_dir,
     validate_storyboard,
 )
+from topic_engine import (
+    list_topics,
+    mark_topic_status,
+    pick_next_topics,
+    refresh_topics_with_ollama,
+)
 from tts_sync import build_voiceover
 
 
@@ -67,6 +73,14 @@ def main() -> None:
     p_bld.add_argument("--scene", help="Path to Three.js HTML or Blender scene .py")
     p_bld.add_argument("--out", help="Output filename inside project directory")
     p_bld.add_argument("--refresh-tts", action="store_true", help="Re-synthesize voiceover even if timeline.json exists")
+
+    p_top = sub.add_parser("topics", help="Manage automated India topic queue")
+    p_top.add_argument("action", choices=["list", "next", "refresh"])
+    p_top.add_argument("--count", type=int, default=3)
+
+    p_bat = sub.add_parser("batch", help="Render multiple ready projects in sequence")
+    p_bat.add_argument("projects", nargs="+")
+    p_bat.add_argument("--backend", choices=["threejs", "blender", "clips", "images"], default="threejs")
 
     sub.add_parser("mcp", help="Run local MCP server over stdio")
 
@@ -118,6 +132,34 @@ def main() -> None:
                 else STUDIO_ROOT / "pipeline" / "scenes" / f"{proj.name.split('-')[0]}_threejs.html"
             )
             render_threejs_short(sb, scene, out_name=args.out or "output_threejs.mp4")
+        mark_topic_status(proj.name, "produced")
+    elif args.cmd == "topics":
+        if args.action == "list":
+            for t in list_topics():
+                print(f"[{t['status']:8s}] ({t['viral_score']}) {t['slug']} — {t['title']}")
+        elif args.action == "next":
+            for t in pick_next_topics(args.count):
+                print(f"({t['viral_score']}) {t['slug']} | {t['category']} | {t['hook']}")
+        elif args.action == "refresh":
+            added = refresh_topics_with_ollama(args.count)
+            print(f"Added {len(added)} new topics.")
+    elif args.cmd == "batch":
+        for pname in args.projects:
+            sb = _resolve_sb(pname)
+            proj = sb.parent
+            tl = proj / "build" / "timeline.json"
+            if not tl.exists():
+                build_voiceover(sb)
+            if args.backend == "threejs":
+                scene = STUDIO_ROOT / "pipeline" / "scenes" / f"{proj.name.replace('-', '_')}_threejs.html"
+                if not scene.exists():
+                    scene = STUDIO_ROOT / "pipeline" / "scenes" / f"{proj.name.split('-')[0]}_threejs.html"
+                render_threejs_short(sb, scene)
+            elif args.backend == "images":
+                render_short(sb)
+            elif args.backend == "clips":
+                render_clips_short(sb)
+            mark_topic_status(proj.name, "produced")
     elif args.cmd == "mcp":
         import mcp_server
 

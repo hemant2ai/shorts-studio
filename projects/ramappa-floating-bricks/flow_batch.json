@@ -1,0 +1,44 @@
+[
+  {
+    "id": "beat_01",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_01.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, 3D cutaway glass tank where a heavy red brick sinks while a porous pale terracotta brick floats on water, no subtitles, silent"
+  },
+  {
+    "id": "beat_02",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_02.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, Stylized 3D stepped Indian temple tower standing on soft dark soil, no subtitles, silent"
+  },
+  {
+    "id": "beat_03",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_03.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, 3D cross-section of a heavy stone tower compressing soft mud downward with red stress cracks, no subtitles, silent"
+  },
+  {
+    "id": "beat_04",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_04.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, Macro 3D cutaway inside a porous brick packed with glowing hollow air pockets, no subtitles, silent"
+  },
+  {
+    "id": "beat_05",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_05.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, 3D animation of lightweight porous bricks stacking effortlessly onto the temple roof, no subtitles, silent"
+  },
+  {
+    "id": "beat_06",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_06.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, 3D underground cutaway showing a golden sandbox bed damping glowing red earthquake waves beneath the temple, no subtitles, silent"
+  },
+  {
+    "id": "beat_07",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_07.mp4",
+    "prompt": "Clean stylized 3D CGI architectural physics render, vertical 9:16, Golden sunrise pull-out from the intact 3D Ramappa Temple standing strong, no subtitles, silent"
+  }
+]

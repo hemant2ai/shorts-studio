@@ -1,0 +1,50 @@
+{
+  "title": "What Happens If You Block a Pressure Cooker Whistle",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "style_prefix": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "Inside millions of Indian kitchens, a tiny steel weight is the only thing stopping your pressure cooker from turning into a steam bomb.",
+      "video_prompt": "3D cutaway of a stainless steel Indian pressure cooker over a blue stove flame with a bouncing metal whistle, no subtitles, silent",
+      "callout": "HIGH PRESSURE TRAP",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "Because the lid seals shut, trapped steam spikes internal pressure—pushing water's boiling point from 100 degrees all the way to 120.",
+      "video_prompt": "3D cutaway inside the pot showing glowing orange steam spheres bouncing faster as temperature rises to 120C, no subtitles, silent",
+      "callout": "120°C SUPERHEAT",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "Once pressure lifts the metal whistle, excess steam blasts out safely in that familiar shrill hiss, dropping force back down.",
+      "video_prompt": "3D close-up of the steel whistle lifting upward as a bright jet of steam vents into the air, no subtitles, silent",
+      "callout": "PRESSURE REGULATOR",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_04",
+      "narration": "But if food clogs that tiny vent, pressure can't escape—rapidly slamming outward against the steel walls and rubber gasket.",
+      "video_prompt": "3D cutaway showing a clogged red particle blocking the vent while steam turns red and walls pulse outward, no subtitles, silent",
+      "callout": "CLOGGED VENT DANGER",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_05",
+      "narration": "Before the lid can blow off, a soft metal safety plug in the handle melts and pops open—dumping steam instantly.",
+      "video_prompt": "3D close-up of the side safety valve plug popping open and blasting red pressure out safely, no subtitles, silent",
+      "callout": "SAFETY VALVE POPS",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_06",
+      "narration": "That's why you never force a pressure cooker open until every ounce of steam—and pressure—drops to zero.",
+      "video_prompt": "3D camera pull-out showing the cooled safe cooker venting gentle final steam wisps, no subtitles, silent",
+      "callout": "WAIT FOR ZERO PSI",
+      "sfx": "ding"
+    }
+  ]
+}

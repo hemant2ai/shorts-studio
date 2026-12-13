@@ -1,0 +1,57 @@
+{
+  "title": "The 800-Year-Old Indian Temple Built With Floating Bricks",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+14%",
+  "style_prefix": "Clean stylized 3D CGI architectural physics render, vertical 9:16, ",
+  "beats": [
+    {
+      "id": "beat_01",
+      "narration": "Drop a clay brick in water and it sinks straight to the bottom—unless it was baked by 13th-century Indian engineers.",
+      "video_prompt": "3D cutaway glass tank where a heavy red brick sinks while a porous pale terracotta brick floats on water, no subtitles, silent",
+      "callout": "SINK OR FLOAT?",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_02",
+      "narration": "In 1213 CE, Kakatiya builders raised the massive Ramappa Temple in Telangana over soft, unstable soil.",
+      "video_prompt": "Stylized 3D stepped Indian temple tower standing on soft dark soil, no subtitles, silent",
+      "callout": "1213 CE • TELANGANA",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_03",
+      "narration": "Ordinary stone towers are so heavy they crush soft ground and crack during the very first earthquake.",
+      "video_prompt": "3D cross-section of a heavy stone tower compressing soft mud downward with red stress cracks, no subtitles, silent",
+      "callout": "SOFT SOIL TRAP",
+      "sfx": "thud"
+    },
+    {
+      "id": "beat_04",
+      "narration": "So engineers mixed clay with sawdust and rice husks—burning out thousands of microscopic air pockets inside every roof brick.",
+      "video_prompt": "Macro 3D cutaway inside a porous brick packed with glowing hollow air pockets, no subtitles, silent",
+      "callout": "POROUS AIR POCKETS",
+      "sfx": "pop"
+    },
+    {
+      "id": "beat_05",
+      "narration": "Light enough to float on water, these sponge-like bricks slashed the roof's crushing weight while staying rock-solid.",
+      "video_prompt": "3D animation of lightweight porous bricks stacking effortlessly onto the temple roof, no subtitles, silent",
+      "callout": "WEIGHT SLASHED",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "beat_06",
+      "narration": "Underneath, they poured a deep sandbox foundation that absorbs seismic shockwaves like a giant shock absorber.",
+      "video_prompt": "3D underground cutaway showing a golden sandbox bed damping glowing red earthquake waves beneath the temple, no subtitles, silent",
+      "callout": "SANDBOX CUSHION",
+      "sfx": "riser"
+    },
+    {
+      "id": "beat_07",
+      "narration": "Eight hundred years and multiple earthquakes later, the floating-brick Ramappa Temple still stands without a single tilt.",
+      "video_prompt": "Golden sunrise pull-out from the intact 3D Ramappa Temple standing strong, no subtitles, silent",
+      "callout": "800 YEARS INTACT",
+      "sfx": "ding"
+    }
+  ]
+}

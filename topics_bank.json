@@ -1,0 +1,114 @@
+{
+  "updated_at": "2026-12-13",
+  "niche": "Zack D. Films-style 3D explainers in India context",
+  "topics": [
+    {
+      "slug": "ramappa-floating-bricks",
+      "title": "The 800-Year-Old Indian Temple Built With Floating Bricks",
+      "category": "Ancient Engineering",
+      "hook": "If you drop a brick in water, it sinks straight to the bottom\u2014unless it was baked by 13th-century Indian engineers.",
+      "viral_score": 96,
+      "status": "produced",
+      "backend": "threejs"
+    },
+    {
+      "slug": "iron-pillar-rust",
+      "title": "Why Delhi's 1,600-Year-Old Iron Pillar Refuses To Rust",
+      "category": "Materials Physics",
+      "hook": "Leave ordinary iron outside in Delhi's monsoons and it flakes into rust within months\u2014yet this 6-ton pillar hasn't rusted in 1,600 years.",
+      "viral_score": 95,
+      "status": "produced",
+      "backend": "threejs"
+    },
+    {
+      "slug": "pressure-cooker-physics",
+      "title": "What Happens If You Block a Pressure Cooker Whistle",
+      "category": "Everyday Danger Physics",
+      "hook": "Inside millions of Indian kitchens, a tiny steel weight is the only thing stopping your pressure cooker from becoming a steam bomb.",
+      "viral_score": 97,
+      "status": "produced",
+      "backend": "threejs"
+    },
+    {
+      "slug": "kallanai-dam",
+      "title": "The 1,800-Year-Old Dam Still In Use (Kallanai)",
+      "category": "Ancient Engineering",
+      "hook": "Modern concrete dams rarely last a century\u2014yet this stone wall in India has survived raging floods for over 1,800 years.",
+      "viral_score": 94,
+      "status": "produced",
+      "backend": "threejs"
+    },
+    {
+      "slug": "konark-sundial-wheel",
+      "title": "How Konark's 800-Year-Old Stone Wheel Tells Time To The Minute",
+      "category": "Archaeo-Astronomy",
+      "hook": "What looks like a carved chariot wheel on an Indian temple is actually a 13th-century clock accurate to the minute.",
+      "viral_score": 92,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "vittala-musical-pillars",
+      "title": "Why Solid Granite Pillars Sing Like Instruments in Hampi",
+      "category": "Acoustic Engineering",
+      "hook": "Tap these solid granite pillars in Hampi and they don't thud\u2014they ring out exact musical notes with zero speakers.",
+      "viral_score": 91,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "rani-ki-vav-ac",
+      "title": "How Ancient Indian Stepwells Drop Summer Heat By 7 Degrees",
+      "category": "Passive Cooling",
+      "hook": "When surface temperatures hit 45 degrees in Gujarat, walking down these upside-down stone pyramids drops the air by 7 degrees with zero electricity.",
+      "viral_score": 90,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "matka-cooling-physics",
+      "title": "How a Humble Clay Matka Chills Water Without Electricity",
+      "category": "Everyday Physics",
+      "hook": "Pour warm water into a steel bottle and it stays warm\u2014pour it into a porous clay matka and it turns cold by itself.",
+      "viral_score": 89,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "meghalaya-living-bridges",
+      "title": "The Bridges in India That Grow Stronger Every Year",
+      "category": "Bio-Engineering",
+      "hook": "Steel bridges rust and concrete cracks in monsoon floods\u2014so villages in Meghalaya spent decades weaving living tree roots into bridges that heal themselves.",
+      "viral_score": 93,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "ladakh-ice-stupas",
+      "title": "How Engineers Build Giant Ice Cones To Survive Himalayan Drought",
+      "category": "Climate Engineering",
+      "hook": "In freezing Ladakh winters, villagers shoot river water into the night air to grow 30-meter ice towers that melt right when spring crops need them.",
+      "viral_score": 91,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "rail-track-gaps",
+      "title": "Why Indian Train Tracks Would Twist Like Pretzels Without Tiny Gaps",
+      "category": "Thermal Physics",
+      "hook": "That rhythmic clack-clack on an Indian train comes from tiny gaps\u2014and without them, summer heat would bend solid steel rails sideways.",
+      "viral_score": 90,
+      "status": "queued",
+      "backend": "threejs"
+    },
+    {
+      "slug": "chenab-bridge-wind",
+      "title": "How the World's Highest Rail Arch Survives 260 km/h Himalayan Winds",
+      "category": "Modern Mega-Engineering",
+      "hook": "Suspended 359 meters above a Kashmir gorge, a single wrong angle in this steel arch would let mountain winds tear it apart.",
+      "viral_score": 93,
+      "status": "queued",
+      "backend": "threejs"
+    }
+  ]
+}

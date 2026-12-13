@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #0a111f; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script src="../../vendor/three.min.js"></script>
+  <script>
+    const W = 540, H = 960;
+    const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a111f);
+    scene.fog = new THREE.Fog(0x0a111f, 9, 25);
+
+    const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 60);
+    const camTarget = new THREE.Vector3(0, 0.5, 0);
+
+    scene.add(new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.9));
+    const key = new THREE.DirectionalLight(0xfff1d6, 2.0);
+    key.position.set(4, 7, 5);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 1.1);
+    rim.position.set(-5, 3, -4);
+    scene.add(rim);
+
+    // Base courtyard slab
+    const base = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.4, 2.6, 0.35, 32),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.75 })
+    );
+    base.position.set(0, -1.6, 0);
+    scene.add(base);
+
+    // 7-meter Delhi Iron Pillar
+    const pillarGroup = new THREE.Group();
+    scene.add(pillarGroup);
+    const shaftMat = new THREE.MeshStandardMaterial({ color: 0x3b4252, metalness: 0.78, roughness: 0.32 });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 4.2, 28), shaftMat);
+    shaft.position.set(0, 0.65, 0);
+    pillarGroup.add(shaft);
+
+    const capital = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.32, 0.45, 28), shaftMat);
+    capital.position.set(0, 2.9, 0);
+    pillarGroup.add(capital);
+    const topCap = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.25, 0.75), shaftMat);
+    topCap.position.set(0, 3.22, 0);
+    pillarGroup.add(topCap);
+
+    // Glowing Misawite protective film sleeve (Beat 4+)
+    const shieldMat = new THREE.MeshStandardMaterial({
+      color: 0x22d3ee,
+      emissive: 0x06b6d4,
+      emissiveIntensity: 0.9,
+      transparent: true,
+      opacity: 0.0,
+      roughness: 0.18,
+    });
+    const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 4.22, 28), shieldMat);
+    shield.position.set(0, 0.65, 0);
+    pillarGroup.add(shield);
+
+    // Modern Steel Bar comparison (Beat 2)
+    const steelBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.30, 0.30, 3.0, 24),
+      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.35 })
+    );
+    steelBar.position.set(1.25, 0.05, 0);
+    scene.add(steelBar);
+
+    const rustSpots = [];
+    for (let i = 0; i < 16; i++) {
+      const ang = (i * 2.1);
+      const rs = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.24, 0.14),
+        new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.95, emissive: 0x9a3412, emissiveIntensity: 0.25 })
+      );
+      rs.position.set(1.25 + Math.cos(ang) * 0.28, -1.1 + i * 0.16, Math.sin(ang) * 0.28);
+      scene.add(rs);
+      rustSpots.push(rs);
+    }
+
+    // Embedded Phosphorus atoms inside lattice (Beat 3)
+    const atoms = [];
+    for (let i = 0; i < 20; i++) {
+      const ang = i * 1.3;
+      const a = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 12, 10),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 1.8 })
+      );
+      a.position.set(Math.cos(ang) * 0.34, -0.7 + (i % 10) * 0.28, Math.sin(ang) * 0.34);
+      scene.add(a);
+      atoms.push(a);
+    }
+
+    // Monsoon raindrops & bouncing oxygen spheres
+    const drops = [];
+    for (let i = 0; i < 42; i++) {
+      const d = new THREE.Mesh(
+        new THREE.SphereGeometry(0.06, 8, 6),
+        new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x3b82f6, emissiveIntensity: 1.3 })
+      );
+      d.scale.set(0.7, 2.0, 0.7);
+      scene.add(d);
+      drops.push({ mesh: d, x0: ((i % 7) - 3) * 0.48, z0: (Math.floor(i / 7) - 3) * 0.42, phase: i / 42 });
+    }
+
+    let beatMap = {};
+    window.initScene = (tl) => {
+      beatMap = {};
+      for (const b of tl.beats) beatMap[b.id] = b;
+    };
+    const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+    const smooth = (t) => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+
+    const camKeyframes = [
+      ["beat_01", [-3.2, 0.6, 5.4], [-2.2, 1.4, 4.8], [0, 0.8, 0]],
+      ["beat_02", [0.4, 0.6, 4.6], [1.8, 0.3, 4.0], [0.7, 0.2, 0]],
+      ["beat_03", [-1.6, 0.5, 2.2], [1.4, 0.8, 2.0], [0, 0.6, 0]],
+      ["beat_04", [-1.9, 1.0, 2.6], [1.8, 1.2, 2.5], [0, 0.8, 0]],
+      ["beat_05", [1.5, 0.8, 2.3], [-1.5, 1.0, 2.4], [0, 0.7, 0]],
+      ["beat_06", [-3.4, -0.4, 5.0], [2.6, 2.8, 5.4], [0, 1.2, 0]],
+    ];
+
+    window.renderFrame = (t) => {
+      const b2 = beatMap["beat_02"] || { start: 6, end: 11 };
+      const b3 = beatMap["beat_03"] || { start: 11, end: 16 };
+      const b4 = beatMap["beat_04"] || { start: 16, end: 22 };
+      const b5 = beatMap["beat_05"] || { start: 22, end: 28 };
+      const b6 = beatMap["beat_06"] || { start: 28, end: 35 };
+
+      const showSteel = t >= b2.start && t < b3.start;
+      steelBar.visible = showSteel;
+      for (let i = 0; i < rustSpots.length; i++) {
+        rustSpots[i].visible = showSteel;
+        if (showSteel) {
+          const p = smooth((t - b2.start - i * 0.15) / 1.2);
+          rustSpots[i].scale.set(p, p, p);
+        }
+      }
+
+      const showAtoms = t >= b3.start && t < b5.start;
+      for (const a of atoms) a.visible = showAtoms;
+
+      if (t >= b4.start) {
+        const p = smooth((t - b4.start) / 2.2);
+        shieldMat.opacity = lerp(0.0, 0.46, p);
+      } else {
+        shieldMat.opacity = 0.0;
+      }
+
+      for (const d of drops) {
+        const cyc = (t * 0.85 + d.phase) % 1.0;
+        if (t >= b5.start && t < b6.start) {
+          // Bounce off misawite armor!
+          const dist = Math.hypot(d.x0, d.z0);
+          const bounce = cyc < 0.5 ? lerp(2.2, 0.55, cyc * 2) : lerp(0.55, 2.4, (cyc - 0.5) * 2);
+          const ang = Math.atan2(d.z0, d.x0);
+          d.mesh.position.set(Math.cos(ang) * bounce, 0.2 + 0.5 * Math.sin(d.phase * 12), Math.sin(ang) * bounce);
+        } else {
+          d.mesh.position.set(d.x0, lerp(3.8, -1.5, cyc), d.z0);
+        }
+      }
+
+      let active = camKeyframes[camKeyframes.length - 1];
+      let curBeat = beatMap[active[0]] || { start: 0, end: 1 };
+      for (const kf of camKeyframes) {
+        const b = beatMap[kf[0]];
+        if (b && t >= b.start && t <= b.end) { active = kf; curBeat = b; break; }
+      }
+      const prog = smooth((t - curBeat.start) / Math.max(0.1, curBeat.end - curBeat.start));
+      camera.position.set(
+        lerp(active[1][0], active[2][0], prog),
+        lerp(active[1][1], active[2][1], prog),
+        lerp(active[1][2], active[2][2], prog)
+      );
+      camTarget.set(active[3][0], active[3][1], active[3][2]);
+      camera.lookAt(camTarget);
+
+      renderer.render(scene, camera);
+    };
+
+    window.streamAllFrames = async (tl, totalFrames, fps, uploadUrl, doneUrl) => {
+      window.initScene(tl);
+      const canvas = renderer.domElement;
+      for (let i = 0; i < totalFrames; i++) {
+        window.renderFrame(i / fps);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.90));
+        await fetch(uploadUrl, { method: "POST", body: blob });
+      }
+      await fetch(doneUrl, { method: "POST", body: "ok" });
+    };
+  </script>
+</body>
+</html>

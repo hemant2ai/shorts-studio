@@ -1,0 +1,38 @@
+[
+  {
+    "id": "beat_01",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_01.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D cutaway of a stainless steel Indian pressure cooker over a blue stove flame with a bouncing metal whistle, no subtitles, silent"
+  },
+  {
+    "id": "beat_02",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_02.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D cutaway inside the pot showing glowing orange steam spheres bouncing faster as temperature rises to 120C, no subtitles, silent"
+  },
+  {
+    "id": "beat_03",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_03.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D close-up of the steel whistle lifting upward as a bright jet of steam vents into the air, no subtitles, silent"
+  },
+  {
+    "id": "beat_04",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_04.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D cutaway showing a clogged red particle blocking the vent while steam turns red and walls pulse outward, no subtitles, silent"
+  },
+  {
+    "id": "beat_05",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_05.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D close-up of the side safety valve plug popping open and blasting red pressure out safely, no subtitles, silent"
+  },
+  {
+    "id": "beat_06",
+    "aspect_ratio": "9:16",
+    "output": "clips/beat_06.mp4",
+    "prompt": "Clean stylized 3D CGI kitchen physics cutaway render, vertical 9:16, 3D camera pull-out showing the cooled safe cooker venting gentle final steam wisps, no subtitles, silent"
+  }
+]
